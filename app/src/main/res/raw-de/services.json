@@ -134,6 +134,12 @@
         "link": "https://fit.adminforge.de"
       },
       {
+        "name": "Dawarich",
+        "icon": "https://backend.adminforge.de/wp-content/uploads/2026/09/dawarich_logo.png",
+        "description": "Eine Alternative zu Google Maps Timeline: Deinen eigenen Standortverlauf aufzeichnen und visualisieren.",
+        "link": "https://dawarich.adminforge.de"
+      },
+      {
         "name": "giebelWORKSPACE",
         "icon": "https://backend.adminforge.de/wp-content/uploads/2026/07/giebelworkspace-icon-192.png",
         "description": "Dein voll verwalteter digitaler Arbeitsplatz: Dateien, E-Mail, Office, Chat und Videoanrufe.",

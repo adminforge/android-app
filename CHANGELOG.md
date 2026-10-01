@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.10] - 2026-10-01
+### Added
+- Feature: Added Dawarich service (record and visualize your own location history, an alternative to Google Maps Timeline) to Online Services.
+
 ## [1.3.9] - 2026-07-27
 ### Fixed
 - **Background polling could silently slow to a crawl.** A single failed news or status fetch used to skip rescheduling the next poll entirely and hand control to WorkManager's own exponential backoff, which can grow the interval to hours. A failed cycle now still reschedules the next attempt at the normal 5-10 minute cadence.
