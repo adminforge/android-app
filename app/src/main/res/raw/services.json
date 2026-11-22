@@ -221,6 +221,12 @@
         "icon": "https://backend.adminforge.de/wp-content/uploads/2026/04/fedisuite.png",
         "description": "Manage all your Fediverse accounts in one place.",
         "link": "https://fedi.adminforge.de/"
+      },
+      {
+        "name": "Fluxer",
+        "icon": "https://backend.adminforge.de/wp-content/uploads/2026/11/adminflux-symbol-512.png",
+        "description": "Fluxer is a free, open-source alternative to Discord.",
+        "link": "https://adminflux.de/"
       }
     ]
   },

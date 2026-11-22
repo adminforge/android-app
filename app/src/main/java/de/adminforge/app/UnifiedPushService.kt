@@ -19,8 +19,8 @@ class UnifiedPushService : PushService() {
             .putString("unified_push_endpoint", endpoint.url)
             .apply()
 
-        // Log for transparency
-        android.util.Log.d("UnifiedPush", "New endpoint registered: ${endpoint.url}")
+        // Don't log the endpoint itself: it's a capability URL that lets its holder push to this install.
+        android.util.Log.d("UnifiedPush", "New endpoint registered")
 
         // Notify UI components if active
         val intent = android.content.Intent("de.adminforge.app.UNIFIED_PUSH_UPDATE")

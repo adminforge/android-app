@@ -3,8 +3,13 @@ package de.adminforge.app
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.MenuItem
+import android.net.Uri
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import android.widget.LinearLayout
@@ -16,6 +21,17 @@ import android.content.SharedPreferences
 import android.app.NotificationManager
 
 class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
+    private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+
+    // <input type=file> support: without a WebChromeClient file chooser, upload services in the
+    // catalog (Secure Upload, Image Upload, Send, SkySend, Airdrop, PDF tools) silently did nothing.
+    private val fileChooserLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        fileChooserCallback?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data))
+        fileChooserCallback = null
+    }
+
 
     private lateinit var prefs: SharedPreferences
 
@@ -104,8 +120,10 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
             @Deprecated("Deprecated in Java", ReplaceWith("true"))
             override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
                 if (url.startsWith("http://") || url.startsWith("https://")) {
-                    view.loadUrl(url)
+                    // Let the WebView navigate itself (return false) instead of re-issuing
+                    // loadUrl: that dropped redirect semantics and duplicated history entries.
                     updateBottomNavIcons(url)
+                    return false
                 } else if (EXTERNAL_SCHEMES.any { url.startsWith("$it:", ignoreCase = true) }) {
                     // Only hand known schemes to other apps. Forwarding whatever a page asks for
                     // lets a compromised service page fire arbitrary implicit intents.
@@ -125,6 +143,49 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
             }
         }
         
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView?,
+                filePathCallback: ValueCallback<Array<Uri>>?,
+                params: FileChooserParams?
+            ): Boolean {
+                fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = filePathCallback
+                return try {
+                    fileChooserLauncher.launch(params?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).setType("*/*"))
+                    true
+                } catch (e: android.content.ActivityNotFoundException) {
+                    fileChooserCallback = null
+                    false
+                }
+            }
+        }
+
+        // Downloads (e.g. received files on Send/SkySend) were silently ignored. Hand http(s)
+        // downloads to the system browser, which has a real download manager; blob:/data: URLs
+        // can't leave the WebView and stay unsupported.
+        webView.setDownloadListener { downloadUrl, _, _, _, _ ->
+            if (downloadUrl.startsWith("https://") || downloadUrl.startsWith("http://")) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)))
+                } catch (e: android.content.ActivityNotFoundException) {
+                    android.widget.Toast.makeText(this, getString(R.string.no_app_found), android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        // Back navigates within the page history first instead of closing the whole screen.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webView.canGoBack()) {
+                    webView.goBack()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
+
         webView.isNestedScrollingEnabled = true
         webView.loadUrl(url)
         updateBottomNavIcons(url)

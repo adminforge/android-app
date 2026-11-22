@@ -199,6 +199,12 @@ object UpdateChecker {
                 if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                     throw Exception("Server returned HTTP ${connection.responseCode}")
                 }
+                // HttpURLConnection follows https->https redirects to any host, so the trusted-host
+                // check on downloadUrl alone isn't enough: verify where we actually ended up.
+                if (!isTrustedDownloadUrl(connection.url.toString())) {
+                    connection.disconnect()
+                    throw Exception("Download redirected to untrusted host ${connection.url.host}")
+                }
 
                 val fileLength = connection.contentLength
                 val input = connection.inputStream

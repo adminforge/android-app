@@ -72,7 +72,7 @@ class NewsActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
 
     private fun setupBottomNavigation() {
         findViewById<LinearLayout>(R.id.btn_home).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            startActivity(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS))
             finish()
         }
         findViewById<LinearLayout>(R.id.btn_news).setOnClickListener {

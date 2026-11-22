@@ -347,6 +347,21 @@ class MainActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // Home now reuses this instance (see HOME_NAV_FLAGS), so the search-focus request
+        // from other screens arrives here instead of in onCreate.
+        if (intent.getBooleanExtra("FOCUS_SEARCH", false)) {
+            val searchBox = findViewById<android.widget.EditText>(R.id.search_box)
+            searchBox.post {
+                searchBox.requestFocus()
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+                imm.showSoftInput(searchBox, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         StatusPoller.addListener(this)

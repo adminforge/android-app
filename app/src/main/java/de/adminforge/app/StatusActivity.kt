@@ -95,7 +95,7 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
 
         searchBox.addTextChangedListener(object : android.text.TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { renderStatus(s.toString()) }
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { renderStatusSafely(s.toString()) }
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
 
@@ -108,7 +108,20 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
                 btnFilterOffline.clearColorFilter()
             }
             
-            renderStatus(searchBox.text.toString())
+            renderStatusSafely(searchBox.text.toString())
+        }
+    }
+
+    /**
+     * renderStatus walks server-shaped JSON; the initial render runs inside a try/catch, but
+     * the search box and offline filter call it directly, so a malformed status-page entry
+     * would crash on the next keystroke. Route those calls through here.
+     */
+    private fun renderStatusSafely(query: String) {
+        try {
+            renderStatus(query)
+        } catch (e: Exception) {
+            Log.e("StatusActivity", "Failed to render status", e)
         }
     }
 
@@ -319,7 +332,7 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
     }
 
     private fun setupBottomNavigation() {
-        findViewById<LinearLayout>(R.id.btn_home).setOnClickListener { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish() }
+        findViewById<LinearLayout>(R.id.btn_home).setOnClickListener { startActivity(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS)); finish() }
         findViewById<LinearLayout>(R.id.btn_news).setOnClickListener { startActivity(Intent(this, NewsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish() }
         findViewById<LinearLayout>(R.id.btn_status).setOnClickListener { findViewById<android.widget.ScrollView>(R.id.scrollView)?.smoothScrollTo(0, 0) }
         findViewById<LinearLayout>(R.id.btn_donate).setOnClickListener { startActivity(Intent(this, DonateActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish() }

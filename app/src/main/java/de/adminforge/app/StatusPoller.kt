@@ -131,6 +131,7 @@ object StatusPoller {
             val groups = parseSchemaGroups(ctx, schemaJsonOverride)
             val domainMap = mutableMapOf<String, MutableSet<Int>>()
             val groupMap = mutableMapOf<String, MutableSet<Int>>()
+            val groupHosts = mutableMapOf<String, MutableSet<String>>()
             for (group in groups) {
                 val groupName = group["name"] as? String
                 @Suppress("UNCHECKED_CAST")
@@ -141,20 +142,55 @@ object StatusPoller {
                     val url = monitor["url"] as? String ?: continue
                     val host = try { java.net.URI(url).host } catch (e: Exception) { null } ?: continue
                     domainMap.getOrPut(host) { mutableSetOf() }.add(id)
+                    if (groupName != null) groupHosts.getOrPut(groupName) { mutableSetOf() }.add(host)
                 }
             }
 
             val result = mutableMapOf<String, Set<Int>>()
             for (link in pinnedLinks) {
                 val host = try { java.net.URI(link).host } catch (e: Exception) { null } ?: continue
-                val ids = domainMap[host] ?: GROUP_NAME_FALLBACK[host]?.let { groupMap[it] }
-                if (ids != null) result[link] = ids
+                val direct = domainMap[host]
+                if (direct == null) {
+                    GROUP_NAME_FALLBACK[host]?.let { groupMap[it] }?.let { result[link] = it }
+                    continue
+                }
+                result[link] = direct + serviceGroupMonitorIds(host, direct, groupMap, groupHosts)
             }
             result
         } catch (e: Exception) {
             Log.e("StatusPoller", "Error resolving favorite monitor ids", e)
             emptyMap()
         }
+    }
+
+    /**
+     * Shared umbrella domain: several catalog entries link to info pages on it, and the status
+     * page's "Webseiten" group holds other services' subdomains of it, so a group is never
+     * treated as belonging to a pinned service on this host.
+     */
+    private const val UMBRELLA_HOST = "adminforge.de"
+
+    /**
+     * Monitors that belong to a pinned service beyond the ones whose URL matched its host:
+     * a service's dedicated status group often adds checks without a public URL (an app
+     * backend, SMP/XFTP relays, DoT/DoH, S3 storage). A group counts as dedicated only when it
+     * contains a directly matched monitor and every monitor URL in it is on the service's host
+     * or a subdomain of it; shared groups such as "Tools", spanning many hosts, never qualify.
+     */
+    private fun serviceGroupMonitorIds(
+        host: String,
+        direct: Set<Int>,
+        groupMap: Map<String, Set<Int>>,
+        groupHosts: Map<String, Set<String>>
+    ): Set<Int> {
+        if (host == UMBRELLA_HOST) return emptySet()
+        val extra = mutableSetOf<Int>()
+        for ((name, ids) in groupMap) {
+            if (ids.none { it in direct }) continue
+            val hosts = groupHosts[name].orEmpty()
+            if (hosts.all { it == host || it.endsWith(".$host") }) extra += ids
+        }
+        return extra
     }
 
     /** Extracts each monitor's current status (0=down, 1=up, 2=pending, 3=unknown) from [heartbeatJson]. */

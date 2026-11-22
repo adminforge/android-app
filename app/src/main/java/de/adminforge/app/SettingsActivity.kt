@@ -33,7 +33,7 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (isGranted) {
-            prefs.edit().putBoolean("notifications_enabled", true).apply()
+            enableNotifications()
             registerUnifiedPush()
             updateVisibility(true)
         } else {
@@ -178,6 +178,16 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
         }
     }
 
+    /**
+     * Turning notifications on used to only flip the pref; the background poll chain was only
+     * ever scheduled from MainActivity.onCreate, so nothing polled until the next cold start.
+     */
+    private fun enableNotifications() {
+        prefs.edit().putBoolean("notifications_enabled", true).apply()
+        NotificationWorker.schedule(this)
+        NotificationWorker.runOnce(this)
+    }
+
     private fun checkNotificationPermissionAndRegister() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             when {
@@ -185,7 +195,7 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
                     this,
                     Manifest.permission.POST_NOTIFICATIONS
                 ) == PackageManager.PERMISSION_GRANTED -> {
-                    prefs.edit().putBoolean("notifications_enabled", true).apply()
+                    enableNotifications()
                     updateVisibility(true)
                     registerUnifiedPush()
                 }
@@ -194,7 +204,7 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
                 }
             }
         } else {
-            prefs.edit().putBoolean("notifications_enabled", true).apply()
+            enableNotifications()
             updateVisibility(true)
             registerUnifiedPush()
         }

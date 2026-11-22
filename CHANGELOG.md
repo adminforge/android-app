@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.3.13] - 2026-11-22
+### Changed
+- **Favorites-only alerts cover a service's full set of checks.** A pinned service used to be matched only to monitors whose URL is on its host, so checks without a public URL (Fluxer's app backend, SimpleX SMP/XFTP relays, DNS-over-TLS/HTTPS, S3 storage) never raised a favorites alert. Monitors in a status group dedicated to that service are now included too. A group counts as dedicated only if all its monitor URLs are on the service's host or its subdomains, so shared groups like "Tools" are never swept in, and the adminforge.de umbrella domain is excluded.
+
+## [1.3.12] - 2026-11-22
+### Fixed
+- **File uploads and downloads in the in-app browser.** The WebView had no file chooser and no download handler, so upload and file-sharing services (Secure Upload, Image Upload, Send, SkySend, Airdrop, PDF Tools) silently did nothing. Uploads now open the system file picker; http(s) downloads are handed to the system browser.
+- **Back in the in-app browser** now goes back a page instead of closing the screen; links navigate natively instead of being re-issued through `loadUrl`, which dropped redirect semantics and duplicated history entries.
+- **Enabling notifications in Settings** now schedules background polling immediately; previously it only started on the next cold start.
+- **Home in the bottom navigation** reuses the existing home screen instead of stacking a new one on every tap.
+- **Status screen search** is guarded against malformed status-page data, which could crash on the next keystroke.
+- **"Check for updates"** now works from the Status, News and Donate screens (main build).
+
+### Security
+- The updater now also checks the download host after redirects, not only the initial URL (main build).
+- The UnifiedPush service is no longer exported, and its endpoint URL is no longer written to the log (main build).
+
+## [1.3.11] - 2026-11-22
+### Added
+- Feature: Added Fluxer service (a free, open-source alternative to Discord) to Social & Communication.
+
 ## [1.3.10] - 2026-10-01
 ### Added
 - Feature: Added Dawarich service (record and visualize your own location history, an alternative to Google Maps Timeline) to Online Services.
