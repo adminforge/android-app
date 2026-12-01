@@ -141,6 +141,16 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
                 super.onPageFinished(view, url)
                 updateBottomNavIcons(url ?: view?.url)
             }
+
+            // Pages may embed web analytics (Matomo); block those sub-requests so nothing shown in
+            // the app reports page views. Top-level navigations are never blocked.
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: android.webkit.WebResourceRequest?
+            ): android.webkit.WebResourceResponse? {
+                if (request == null || request.isForMainFrame) return null
+                return TrackingBlocker.intercept(request.url)
+            }
         }
         
         webView.webChromeClient = object : WebChromeClient() {

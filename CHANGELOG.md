@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.14] - 2026-11-30
+### Privacy
+- **In-app browser blocks web analytics.** Some service pages embed a self-hosted Matomo page-view counter (cookieless). Requests to Matomo/Piwik trackers (`piwik.*`/`matomo.*` hosts, the standard tracker files, and adminforge.de's first-party proxy) are now answered locally with an empty response, so pages shown in the app no longer report visits. Top-level navigation is never blocked.
+
+### Build
+- The F-Droid build is now produced reproducibly (built and signed with F-Droid's own tooling), so f-droid.org can verify it against the published APK.
+
 ## [1.3.13] - 2026-11-22
 ### Changed
 - **Favorites-only alerts cover a service's full set of checks.** A pinned service used to be matched only to monitors whose URL is on its host, so checks without a public URL (Fluxer's app backend, SimpleX SMP/XFTP relays, DNS-over-TLS/HTTPS, S3 storage) never raised a favorites alert. Monitors in a status group dedicated to that service are now included too. A group counts as dedicated only if all its monitor URLs are on the service's host or its subdomains, so shared groups like "Tools" are never swept in, and the adminforge.de umbrella domain is excluded.

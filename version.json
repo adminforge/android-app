@@ -1,6 +1,6 @@
 {
-  "versionCode": 386,
-  "versionName": "1.3.13",
-  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v1.3.13/adminforge-v1.3.13.apk",
-  "notes": "v1.3.13 Release\n\n- Improved: favorites-only alerts now also cover a pinned service's additional health checks (e.g. app backends, chat relays, DNS-over-TLS/HTTPS, storage), not just its website"
+  "versionCode": 387,
+  "versionName": "1.3.14",
+  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v1.3.14/adminforge-v1.3.14.apk",
+  "notes": "v1.3.14 Release\n\n- Privacy: the in-app browser now blocks web analytics (Matomo) embedded in the pages it shows"
 }
