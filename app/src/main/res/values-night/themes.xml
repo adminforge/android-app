@@ -23,5 +23,12 @@
         <item name="android:colorBackground">#1F1F1F</item>
         <item name="colorSurface">#1F1F1F</item>
         <item name="colorOnSurface">#FFFFFF</item>
+        <!-- Without these the DayNight dialog parent falls back to light-theme list text (black on
+             the dark dialog) and Material's default purple/teal for buttons and radio buttons. -->
+        <item name="android:textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorAccent">@color/primary</item>
     </style>
 </resources>

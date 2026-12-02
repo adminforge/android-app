@@ -48,24 +48,19 @@ class DonateActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listene
             R.id.action_search -> {
                 val intent = Intent(this, MainActivity::class.java)
                 intent.putExtra("FOCUS_SEARCH", true)
-                intent.addFlags(HOME_NAV_FLAGS)
-                startActivity(intent)
-                finish()
+                switchTab(intent.addFlags(HOME_NAV_FLAGS))
                 true
             }
             R.id.action_forum -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://community.adminforge.de"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://community.adminforge.de")
                 true
             }
             R.id.action_website -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://adminforge.de"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://adminforge.de")
                 true
             }
             R.id.action_contact -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://adminforge.de/kontakt/"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://adminforge.de/kontakt/")
                 true
             }
             R.id.action_settings_page -> {
@@ -74,8 +69,7 @@ class DonateActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listene
                 true
             }
             R.id.action_git -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://git.adminforge.de/adminforge/android-app"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://git.adminforge.de/adminforge/android-app")
                 true
             }
             R.id.action_version -> true
@@ -155,16 +149,13 @@ class DonateActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listene
 
     private fun setupBottomNavigation() {
         findViewById<LinearLayout>(R.id.btn_home).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS))
-            finish()
+            switchTab(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS))
         }
         findViewById<LinearLayout>(R.id.btn_news).setOnClickListener {
-            startActivity(Intent(this, NewsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-            finish()
+            switchTab(Intent(this, NewsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
         findViewById<LinearLayout>(R.id.btn_status).setOnClickListener {
-            startActivity(Intent(this, StatusActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-            finish()
+            switchTab(Intent(this, StatusActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
         findViewById<LinearLayout>(R.id.btn_donate).setOnClickListener {
             findViewById<android.widget.ScrollView>(R.id.scrollView)?.smoothScrollTo(0, 0)

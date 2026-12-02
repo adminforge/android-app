@@ -18,6 +18,9 @@
                 android:id="@+id/action_settings_page"
                 android:title="@string/title_settings" />
             <item
+                android:id="@+id/action_dns_setup"
+                android:title="@string/dns_setup" />
+            <item
                 android:id="@+id/action_website"
                 android:title="@string/menu_website" />
             <item

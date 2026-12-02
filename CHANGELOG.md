@@ -1,5 +1,52 @@
 # Changelog
 
+## [2026.12.02.2] - 2026-12-02
+### Changed
+- **Version = release date:** `YEAR.MONTH.DAY` of the release (`2026.12.02`); further releases on the same day get `.2`, `.3` … appended. The build number (`versionCode`) is date-coded as well, `YYYYMMDDNN` (this release: 2026120202). The menu shows only the version, e.g. "v2026.12.02.2". Updates are compared by build number only, so updating from 1.3.x or 2026.12.x works as usual. (Replaces the short-lived 2026.12.02 build 391.)
+- **Instant screen switches:** tapping Home in the bottom bar no longer slides the start page in. Switching tabs closes the previous screen without animation, and on Android 14+ every screen disables its open/close transition.
+
+### Fixed
+- News feed: the gzip ETag Apache sends (`"…-gzip"`) is not recognised when sent back, so the feed was downloaded in full on every check; the app now also sends the plain ETag and gets 304 Not Modified while nothing changed.
+
+## [2026.12.1] - 2026-12-02
+### Changed
+- **New version scheme:** `YEAR.MONTH.n` (superseded the same day by date-based versions, see 2026.12.02). Build number 390.
+- **Catalog and news are fetched conditionally:** the app sends the version it already has (`If-None-Match` / `If-Modified-Since`). While nothing changed, the server answers 304 Not Modified without a body, so checks stay cheap and new services or news still appear right away. On errors or while adminforge.de is unreachable, the cached catalog and news stay visible.
+- The two duplicate feed downloads in the news poller were merged into one.
+
+## [1.3.16] - 2026-12-02
+### Changed
+- **Badges match the website:** "adminForge account" in indigo and "High availability" in amber, with the same tinted background and border as on adminforge.de.
+- **Language:** until a language is picked in Settings, the app now follows the system language. Previously the system language at first launch was stored for good, so the app never followed a later change of the phone's language.
+- **Notifications** (titles, outage/all-clear texts, channel names) are now in the app language instead of always German. The expedited background sync (Android 8–11 shows it as a foreground notification) uses its own silent, minimum-importance channel and only runs when notifications are enabled.
+- **Search and icons:** search re-filters after a short pause instead of on every keystroke; icons come from a memory cache and a 4-thread pool (one download per URL) instead of one thread per card per render, and are written to disk atomically.
+
+### Fixed
+- Polling continued only as long as no UnifiedPush endpoint was stored; it now always continues while notifications are enabled.
+- The app start no longer appends a step to the background polling chain on every launch.
+- The first notification after enabling no longer announces an article that was already there.
+- Tapping a notification no longer closes the screens that were open.
+- Unread-news badge could be counted twice when the background and in-app polls ran at the same time.
+- Status: an active search is kept when the data refreshes; switching "Only favorites" updates the badge immediately.
+- Update download: no crash if the screen is recreated during the download (dark mode, split screen); file streams are closed on errors.
+- "Set up Private DNS" in the menu did nothing on the News, Status, Donate and browser screens; Private DNS is also detected when a VPN is active.
+- Launcher shortcut no longer reopens its service when the app is resumed from recents; favorites are deduplicated.
+- The in-app browser keeps its page (and a pending shared file) on split screen, foldable or dark-mode changes.
+- Menu links no longer crash when no browser is installed; the UnifiedPush distributor dialog is translated.
+
+## [1.3.15] - 2026-12-01
+### Added
+- **Live service catalog.** The service list is loaded from the website's service API (`adminforge.de/api.php?path=services`) and cached; the bundled copy (a snapshot of the same API, both languages in one file) is only the offline/first-start fallback. New or retired services no longer need an app release. Responses over 2 MB, with fewer than 20 services, or with non-https links are rejected.
+- **Service badges** for high availability (⚡), adminForge account (🔐), new, recommended (📢) and services being shut down (⏳), taken from the flags in the website catalog.
+- **Private DNS setup.** One tap on the DNS Resolver card (or the menu) offers the dnsforge.de variants (Normal, Clean, Hard, Blank), shows whether one is already active, copies the hostname and opens the network settings (Android 9+). STUN and NTP cards get a button to copy their server addresses.
+- **Share target.** Text shared from other apps can be handed to Pastebin, Translate, Password Pusher, SkySend or QR (via the clipboard, marked sensitive on Android 13+); files to SkySend, Send, Secure Upload, NowTransfer, Image Upload (images) or PDF Tools (PDFs), where the service's first file picker receives them directly. Files only go to the chosen service's site; files from this app's own storage are refused.
+- **Shortcuts.** Pinned favorites appear when long-pressing the app icon; long-pressing a service card offers more info, open in browser, copy/share link and add to home screen.
+
+### Changed
+- New app icon without the dark border.
+- Dialogs use white list text and adminForge-coloured buttons (list items were almost black on the dark background).
+- Removed Google Translate (Lingva, discontinued) and Bookmark Sync (shuts down 2026-12-20); detail-page links point to the new `/service-…` pages. Pinned favorites are carried over.
+
 ## [1.3.14] - 2026-11-30
 ### Privacy
 - **In-app browser blocks web analytics.** Some service pages embed a self-hosted Matomo page-view counter (cookieless). Requests to Matomo/Piwik trackers (`piwik.*`/`matomo.*` hosts, the standard tracker files, and adminforge.de's first-party proxy) are now answered locally with an empty response, so pages shown in the app no longer report visits. Top-level navigation is never blocked.

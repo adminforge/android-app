@@ -86,6 +86,8 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
         switchFavoritesOnly.isChecked = prefs.getBoolean("notify_favorites_only", false)
         switchFavoritesOnly.setOnCheckedChangeListener { _, isChecked ->
             prefs.edit().putBoolean("notify_favorites_only", isChecked).apply()
+            // Recount right away so the status badge matches the new setting.
+            StatusPoller.forceFetch(this)
         }
 
         btnPickDistributor.setOnClickListener {
@@ -257,31 +259,18 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
     }
 
     private fun showNoDistributorDialog() {
-        val message = "UnifiedPush benötigt eine Distributor-App.\n\n" +
-                "Empfohlene Apps:\n" +
-                "• ntfy (Empfohlen, einfach zu nutzen)\n" +
-                "• Gotify (Eigenes Hosting)\n" +
-                "• Nextcloud (UnifiedPush App)\n\n" +
-                "Links zum Download:"
-
         androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("Distributor finden")
-            .setMessage(message)
+            .setTitle(getString(R.string.distributor_find_title))
+            .setMessage(getString(R.string.distributor_find_message))
             .setPositiveButton("ntfy (Play Store)") { _, _ ->
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = android.net.Uri.parse("https://play.google.com/store/apps/details?id=io.heckel.ntfy")
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://play.google.com/store/apps/details?id=io.heckel.ntfy")
             }
             .setNeutralButton("ntfy (F-Droid)") { _, _ ->
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = android.net.Uri.parse("https://f-droid.org/en/packages/io.heckel.ntfy/")
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://f-droid.org/en/packages/io.heckel.ntfy/")
             }
-            .setNegativeButton("Andere", { _, _ ->
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = android.net.Uri.parse("https://unifiedpush.org/users/distributors/")
-                startActivity(intent)
-            })
+            .setNegativeButton(getString(R.string.distributor_other)) { _, _ ->
+                ServiceActions.openExternal(this, "https://unifiedpush.org/users/distributors/")
+            }
             .show()
     }
 

@@ -3,71 +3,51 @@ package de.adminforge.app
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
-import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
+/**
+ * In-app language. Until the user picks one in Settings, the app follows the system language
+ * (nothing is stored). Earlier versions stored the system language on first launch, which froze
+ * the app in that language even after the phone's language was changed.
+ */
 object LocaleHelper {
     private const val SELECTED_LANGUAGE = "Locale.Helper.Selected.Language"
 
+    /** Context in the language the user picked; the unchanged context when following the system. */
     fun onAttach(context: Context): Context {
-        val lang = getPersistedData(context, Locale.getDefault().language)
-        return setLocale(context, lang)
+        val lang = getPersistedData(context) ?: return context
+        return updateResources(context, lang)
     }
 
-    fun getLanguage(context: Context): String {
-        return getPersistedData(context, Locale.getDefault().language)
-    }
+    /** The picked language code, or "" when the app follows the system language. */
+    fun getLanguage(context: Context): String = getPersistedData(context) ?: ""
 
+    /** Called when the user picks a language in Settings. */
     fun setLocale(context: Context, language: String): Context {
         persist(context, language)
-
-        // Modern way (API 33+ and AppCompat)
-        val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(language)
-        AppCompatDelegate.setApplicationLocales(appLocale)
-
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            updateResources(context, language)
-        } else {
-            updateResourcesLegacy(context, language)
-        }
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language))
+        return updateResources(context, language)
     }
 
-    private fun getPersistedData(context: Context, defaultLanguage: String): String {
-        val preferences: SharedPreferences = context.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
-        return preferences.getString(SELECTED_LANGUAGE, defaultLanguage) ?: defaultLanguage
-    }
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
+
+    private fun getPersistedData(context: Context): String? =
+        prefs(context).getString(SELECTED_LANGUAGE, null)?.takeIf { it.isNotBlank() }
 
     private fun persist(context: Context, language: String) {
-        val preferences: SharedPreferences = context.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
-        preferences.edit().putString(SELECTED_LANGUAGE, language).apply()
+        prefs(context).edit().putString(SELECTED_LANGUAGE, language).apply()
     }
 
     private fun updateResources(context: Context, language: String): Context {
         val locale = Locale(language)
         Locale.setDefault(locale)
-
-        val configuration: Configuration = context.resources.configuration
+        // Copy instead of mutating the shared configuration object of the base context.
+        val configuration = Configuration(context.resources.configuration)
         configuration.setLocale(locale)
         configuration.setLayoutDirection(locale)
-
         return context.createConfigurationContext(configuration)
-    }
-
-    @Suppress("DEPRECATION")
-    private fun updateResourcesLegacy(context: Context, language: String): Context {
-        val locale = Locale(language)
-        Locale.setDefault(locale)
-
-        val resources = context.resources
-        val configuration = resources.configuration
-        configuration.locale = locale
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-            configuration.setLayoutDirection(locale)
-        }
-
-        resources.updateConfiguration(configuration, resources.displayMetrics)
-        return context
     }
 }

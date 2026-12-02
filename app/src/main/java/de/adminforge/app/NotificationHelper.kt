@@ -11,14 +11,16 @@ import androidx.core.app.NotificationManagerCompat
 
 object NotificationHelper {
     private const val CHANNEL_ID = "adminforge_alerts"
-    private const val CHANNEL_NAME = "AdminForge Alarme"
-    private const val CHANNEL_DESC = "Wichtige Benachrichtigungen über Services und News"
+    // Separate, silent channel for WorkManager's expedited-work notification (Android 8-11 run
+    // expedited work as a foreground service, which must show a notification).
+    private const val SYNC_CHANNEL_ID = "adminforge_sync"
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val text = LocaleHelper.onAttach(context)
             val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel = NotificationChannel(CHANNEL_ID, CHANNEL_NAME, importance).apply {
-                description = CHANNEL_DESC
+            val channel = NotificationChannel(CHANNEL_ID, text.getString(R.string.notif_channel_name), importance).apply {
+                description = text.getString(R.string.notif_channel_desc)
                 setShowBadge(true)
                 enableLights(true)
                 enableVibration(true)
@@ -27,12 +29,17 @@ object NotificationHelper {
             val notificationManager: NotificationManager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.createNotificationChannel(channel)
+            notificationManager.createNotificationChannel(
+                NotificationChannel(SYNC_CHANNEL_ID, text.getString(R.string.notif_sync_channel_name),
+                    NotificationManager.IMPORTANCE_MIN).apply { setShowBadge(false) }
+            )
         }
     }
 
     fun showNotification(context: Context, title: String, message: String, targetActivity: Class<*> = MainActivity::class.java, notificationId: Int = System.currentTimeMillis().toInt()) {
         val intent = Intent(context, targetActivity).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            // Bring the target screen up without wiping what the user has open (CLEAR_TASK did).
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val pendingIntent: PendingIntent = PendingIntent.getActivity(
             context, 0, intent,
@@ -62,11 +69,13 @@ object NotificationHelper {
 
     fun createExpeditedNotification(context: Context): android.app.Notification {
         createNotificationChannel(context)
-        return NotificationCompat.Builder(context, CHANNEL_ID)
+        val text = LocaleHelper.onAttach(context)
+        return NotificationCompat.Builder(context, SYNC_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_af)
-            .setContentTitle("adminForge Dienst")
-            .setContentText("Hintergrund-Synchronisierung...")
-            .setPriority(NotificationCompat.PRIORITY_LOW) // Minimal noise for foreground task
+            .setContentTitle(text.getString(R.string.app_name))
+            .setContentText(text.getString(R.string.notif_sync_text))
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setSilent(true)
             .build()
     }
 }

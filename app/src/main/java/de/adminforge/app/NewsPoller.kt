@@ -85,13 +85,16 @@ object NewsPoller {
      * the feed has more items than that window, its length never grows and the old count-based
      * comparison stopped detecting new articles at all.
      */
+    // Synchronized + commit(): the background worker and the in-app poller can run this at the same
+    // time (cold start); both would read the same last-seen link and add the new count twice.
+    @Synchronized
     private fun updateUnreadCount(prefs: android.content.SharedPreferences, items: List<NewsItem>) {
         val newestLink = items.first().link
         val lastSeenLink = prefs.getString("last_seen_news_link", null)
         if (lastSeenLink == null) {
             // First fetch ever (or after this migration): establish the baseline without
             // retroactively counting the whole feed as unread.
-            prefs.edit().putString("last_seen_news_link", newestLink).apply()
+            prefs.edit().putString("last_seen_news_link", newestLink).commit()
             return
         }
         if (newestLink == lastSeenLink) return
@@ -105,143 +108,117 @@ object NewsPoller {
             prefs.edit()
                 .putInt("unread_news_count", currentUnread + newCount)
                 .putString("last_seen_news_link", newestLink)
-                .apply()
+                .commit()
         }
     }
 
     suspend fun performFetchSuspend(context: Context? = appContext): Boolean = withContext(Dispatchers.IO) {
         val ctx = context?.applicationContext ?: return@withContext false
         appContext = ctx
-        
-        var inputStream: InputStream? = null
-        try {
-            val connection = URL("https://adminforge.de/feed").openConnection() as HttpURLConnection
-            connection.connectTimeout = 10000
-            connection.readTimeout = 10000
-            inputStream = connection.inputStream
-            val parser = XmlPullParserFactory.newInstance().newPullParser()
-            parser.setInput(inputStream, null)
-            var eventType = parser.eventType
-            var insideItem = false
-            var currentTitle = ""
-            var currentLink = ""
-            var currentDesc = ""
-            var currentPubDate = ""
-            var currentContentEncoded = ""
-            val items = mutableListOf<NewsItem>()
-            
-            while (eventType != XmlPullParser.END_DOCUMENT) {
-                if (eventType == XmlPullParser.START_TAG) {
-                    val name = parser.name.lowercase()
-                    if (name == "item") {
-                        insideItem = true
-                        currentTitle = ""; currentLink = ""; currentDesc = ""; currentPubDate = ""; currentContentEncoded = ""
-                    } else if (insideItem) {
-                        try {
-                            when (name) {
-                                "title" -> currentTitle = parser.nextText()
-                                "link" -> currentLink = parser.nextText()
-                                "description" -> currentDesc = parser.nextText()
-                                "encoded" -> currentContentEncoded = parser.nextText()
-                                "pubdate" -> currentPubDate = parser.nextText()
-                            }
-                        } catch (e: Exception) {}
-                    }
-                } else if (eventType == XmlPullParser.END_TAG && parser.name.lowercase() == "item") {
-                    insideItem = false
-                    var descToUse = if (currentDesc.isBlank()) currentContentEncoded else currentDesc
-                    descToUse = Html.fromHtml(descToUse, Html.FROM_HTML_MODE_LEGACY).toString().trim()
-                    items.add(NewsItem(currentTitle, currentPubDate, descToUse, currentLink))
-                }
-                eventType = parser.next()
-            }
-
-            if (items.isNotEmpty()) {
-                val prefs = ctx.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
-                updateUnreadCount(prefs, items)
-                prefs.edit().putString("cached_news", gson.toJson(items)).apply()
-                withContext(Dispatchers.Main) {
-                    listeners.forEach { it.onNewsUpdated() }
-                }
-                return@withContext true
-            } else {
-                withContext(Dispatchers.Main) { listeners.forEach { it.onNewsUpdateFailed() } }
-                return@withContext false
-            }
-
-        } catch (e: Exception) {
-            Log.e("NewsPoller", "Error fetching news", e)
-            withContext(Dispatchers.Main) { listeners.forEach { it.onNewsUpdateFailed() } }
-            return@withContext false
-        } finally {
-            try { inputStream?.close() } catch (e: Exception) {}
+        val ok = fetch(ctx)
+        withContext(Dispatchers.Main) {
+            if (ok) listeners.forEach { it.onNewsUpdated() } else listeners.forEach { it.onNewsUpdateFailed() }
         }
+        ok
     }
 
     private fun performFetch() {
         val ctx = appContext ?: return
-        
         thread {
-            var inputStream: InputStream? = null
-            try {
-                val connection = URL("https://adminforge.de/feed").openConnection() as HttpURLConnection
-                connection.connectTimeout = 10000
-                connection.readTimeout = 10000
-                inputStream = connection.inputStream
-                val parser = XmlPullParserFactory.newInstance().newPullParser()
-                parser.setInput(inputStream, null)
-                var eventType = parser.eventType
-                var insideItem = false
-                var currentTitle = ""
-                var currentLink = ""
-                var currentDesc = ""
-                var currentPubDate = ""
-                var currentContentEncoded = ""
-                val items = mutableListOf<NewsItem>()
-                
-                while (eventType != XmlPullParser.END_DOCUMENT) {
-                    if (eventType == XmlPullParser.START_TAG) {
-                        val name = parser.name.lowercase()
-                        if (name == "item") {
-                            insideItem = true
-                            currentTitle = ""; currentLink = ""; currentDesc = ""; currentPubDate = ""; currentContentEncoded = ""
-                        } else if (insideItem) {
-                            try {
-                                when (name) {
-                                    "title" -> currentTitle = parser.nextText()
-                                    "link" -> currentLink = parser.nextText()
-                                    "description" -> currentDesc = parser.nextText()
-                                    "encoded" -> currentContentEncoded = parser.nextText()
-                                    "pubdate" -> currentPubDate = parser.nextText()
-                                }
-                            } catch (e: Exception) {}
-                        }
-                    } else if (eventType == XmlPullParser.END_TAG && parser.name.lowercase() == "item") {
-                        insideItem = false
-                        var descToUse = if (currentDesc.isBlank()) currentContentEncoded else currentDesc
-                        descToUse = Html.fromHtml(descToUse, Html.FROM_HTML_MODE_LEGACY).toString().trim()
-                        items.add(NewsItem(currentTitle, currentPubDate, descToUse, currentLink))
-                    }
-                    eventType = parser.next()
-                }
-
-                if (items.isNotEmpty()) {
-                    val prefs = ctx.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
-                    updateUnreadCount(prefs, items)
-                    prefs.edit().putString("cached_news", gson.toJson(items)).apply()
-                    handler.post {
-                        listeners.forEach { it.onNewsUpdated() }
-                    }
-                } else {
-                    handler.post { listeners.forEach { it.onNewsUpdateFailed() } }
-                }
-
-            } catch (e: Exception) {
-                Log.e("NewsPoller", "Error fetching news", e)
-                handler.post { listeners.forEach { it.onNewsUpdateFailed() } }
-            } finally {
-                try { inputStream?.close() } catch (e: Exception) {}
+            val ok = fetch(ctx)
+            handler.post {
+                if (ok) listeners.forEach { it.onNewsUpdated() } else listeners.forEach { it.onNewsUpdateFailed() }
             }
         }
     }
+
+    /**
+     * Fetches the feed and updates the cache; true if the cache is current afterwards. The request
+     * is conditional: while nothing new was published the server answers 304 without a body, so
+     * frequent checks stay cheap and new articles still show up right away. The cached list is
+     * never cleared on errors, so the app keeps showing news while adminforge.de is unreachable.
+     */
+    private fun fetch(ctx: Context): Boolean {
+        val prefs = ctx.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
+        val hasCache = !prefs.getString("cached_news", null).isNullOrBlank()
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = URL(FEED_URL).openConnection() as HttpURLConnection
+            connection.connectTimeout = 10000
+            connection.readTimeout = 10000
+            if (hasCache) {
+                prefs.getString(KEY_ETAG, null)?.let { connection.setRequestProperty("If-None-Match", ifNoneMatch(it)) }
+                prefs.getString(KEY_LAST_MODIFIED, null)?.let { connection.setRequestProperty("If-Modified-Since", it) }
+            }
+            val code = connection.responseCode
+            if (code == HttpURLConnection.HTTP_NOT_MODIFIED && hasCache) return true
+            if (code != HttpURLConnection.HTTP_OK) return false
+            val items = connection.inputStream.use { parse(it) }
+            if (items.isEmpty()) return false
+            updateUnreadCount(prefs, items)
+            prefs.edit()
+                .putString("cached_news", gson.toJson(items))
+                .putString(KEY_ETAG, connection.getHeaderField("ETag"))
+                .putString(KEY_LAST_MODIFIED, connection.getHeaderField("Last-Modified"))
+                .apply()
+            true
+        } catch (e: Exception) {
+            Log.e("NewsPoller", "Error fetching news", e)
+            false
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    // Apache's mod_deflate sends the gzip variant's ETag as "<tag>-gzip" but only recognises the
+    // plain "<tag>" when it is sent back, so the feed was downloaded in full every time. Sending
+    // both (a list is valid in If-None-Match) gets the 304 either way.
+    private fun ifNoneMatch(etag: String): String {
+        val m = Regex("^(W/)?\"(.*)-gzip\"$").find(etag) ?: return etag
+        return etag + ", " + (m.groupValues[1]) + "\"" + m.groupValues[2] + "\""
+    }
+
+    private fun parse(inputStream: InputStream): List<NewsItem> {
+        val parser = XmlPullParserFactory.newInstance().newPullParser()
+        parser.setInput(inputStream, null)
+        var eventType = parser.eventType
+        var insideItem = false
+        var currentTitle = ""
+        var currentLink = ""
+        var currentDesc = ""
+        var currentPubDate = ""
+        var currentContentEncoded = ""
+        val items = mutableListOf<NewsItem>()
+
+        while (eventType != XmlPullParser.END_DOCUMENT) {
+            if (eventType == XmlPullParser.START_TAG) {
+                val name = parser.name.lowercase()
+                if (name == "item") {
+                    insideItem = true
+                    currentTitle = ""; currentLink = ""; currentDesc = ""; currentPubDate = ""; currentContentEncoded = ""
+                } else if (insideItem) {
+                    try {
+                        when (name) {
+                            "title" -> currentTitle = parser.nextText()
+                            "link" -> currentLink = parser.nextText()
+                            "description" -> currentDesc = parser.nextText()
+                            "encoded" -> currentContentEncoded = parser.nextText()
+                            "pubdate" -> currentPubDate = parser.nextText()
+                        }
+                    } catch (e: Exception) {}
+                }
+            } else if (eventType == XmlPullParser.END_TAG && parser.name.lowercase() == "item") {
+                insideItem = false
+                var descToUse = if (currentDesc.isBlank()) currentContentEncoded else currentDesc
+                descToUse = Html.fromHtml(descToUse, Html.FROM_HTML_MODE_LEGACY).toString().trim()
+                items.add(NewsItem(currentTitle, currentPubDate, descToUse, currentLink))
+            }
+            eventType = parser.next()
+        }
+        return items
+    }
+
+    private const val FEED_URL = "https://adminforge.de/feed"
+    private const val KEY_ETAG = "news_feed_etag"
+    private const val KEY_LAST_MODIFIED = "news_feed_last_modified"
 }

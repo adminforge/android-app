@@ -153,7 +153,8 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
             // box's TextWatcher.
             favoriteMonitorIdsByLink = StatusPoller.getFavoriteMonitorIdsByLink(this, schemaJson)
 
-            renderStatus("")
+            // Keep an active search applied when the data refreshes (poll / pull-to-refresh).
+            renderStatus(findViewById<android.widget.EditText>(R.id.search_box)?.text?.toString() ?: "")
         } catch (e: Exception) { Log.e("StatusActivity", "Failed to parse JSON", e) }
     }
 
@@ -170,18 +171,15 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
         return when (item.itemId) {
 
             R.id.action_website -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://adminforge.de"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://adminforge.de")
                 true
             }
             R.id.action_forum -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://community.adminforge.de"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://community.adminforge.de")
                 true
             }
             R.id.action_contact -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://adminforge.de/kontakt/"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://adminforge.de/kontakt/")
                 true
             }
             R.id.action_settings_page -> {
@@ -190,8 +188,7 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
                 true
             }
             R.id.action_git -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://git.adminforge.de/adminforge/android-app"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://git.adminforge.de/adminforge/android-app")
                 true
             }
             R.id.action_version -> true
@@ -332,10 +329,10 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
     }
 
     private fun setupBottomNavigation() {
-        findViewById<LinearLayout>(R.id.btn_home).setOnClickListener { startActivity(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS)); finish() }
-        findViewById<LinearLayout>(R.id.btn_news).setOnClickListener { startActivity(Intent(this, NewsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish() }
+        findViewById<LinearLayout>(R.id.btn_home).setOnClickListener { switchTab(Intent(this, MainActivity::class.java).addFlags(HOME_NAV_FLAGS)) }
+        findViewById<LinearLayout>(R.id.btn_news).setOnClickListener { switchTab(Intent(this, NewsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
         findViewById<LinearLayout>(R.id.btn_status).setOnClickListener { findViewById<android.widget.ScrollView>(R.id.scrollView)?.smoothScrollTo(0, 0) }
-        findViewById<LinearLayout>(R.id.btn_donate).setOnClickListener { startActivity(Intent(this, DonateActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish() }
+        findViewById<LinearLayout>(R.id.btn_donate).setOnClickListener { switchTab(Intent(this, DonateActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
         
         findViewById<ImageView>(R.id.img_home).setImageResource(R.drawable.ic_home_outline)
         findViewById<ImageView>(R.id.img_news).setImageResource(R.drawable.ic_news_outline)

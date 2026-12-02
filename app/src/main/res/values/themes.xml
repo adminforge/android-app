@@ -23,6 +23,22 @@
         <item name="android:colorBackground">#1F1F1F</item>
         <item name="colorSurface">#1F1F1F</item>
         <item name="colorOnSurface">#FFFFFF</item>
+        <!-- Without these the DayNight dialog parent falls back to light-theme list text (black on
+             the dark dialog) and Material's default purple/teal for buttons and radio buttons. -->
+        <item name="android:textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="textColorAlertDialogListItem">#FFFFFF</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorAccent">@color/primary</item>
+    </style>
+
+    <!-- Invisible host window for ShareActivity, which only shows a dialog -->
+    <style name="Theme.AdminForge.Translucent" parent="Theme.AdminForge">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 
     <style name="ToolbarThemeOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar">

@@ -207,43 +207,56 @@ object UpdateChecker {
                 }
 
                 val fileLength = connection.contentLength
-                val input = connection.inputStream
                 // Internal storage on purpose: on API 24-28 any app holding READ/WRITE_EXTERNAL_STORAGE
                 // can write into another app's getExternalFilesDir, which would let it swap this APK
                 // between download and install. FileProvider serves it via the files-path entry.
                 val updateDir = File(context.filesDir, "updates")
                 if (!updateDir.exists()) updateDir.mkdirs()
                 val apkFile = File(updateDir, "adminforge-update.apk")
-                val output = FileOutputStream(apkFile)
-
-                val data = ByteArray(4096)
-                var total: Long = 0
-                var count: Int
-                while (input.read(data).also { count = it } != -1) {
-                    total += count.toLong()
-                    if (fileLength > 0) {
-                        Handler(Looper.getMainLooper()).post {
-                            progressDialog.progress = (total * 100 / fileLength).toInt()
+                // use{}: both streams are closed on a failed/aborted download too.
+                connection.inputStream.use { input ->
+                    FileOutputStream(apkFile).use { output ->
+                        val data = ByteArray(4096)
+                        var total: Long = 0
+                        var lastPercent = -1
+                        var count: Int
+                        while (input.read(data).also { count = it } != -1) {
+                            total += count.toLong()
+                            output.write(data, 0, count)
+                            val percent = if (fileLength > 0) (total * 100 / fileLength).toInt() else -1
+                            if (percent != lastPercent) {
+                                lastPercent = percent
+                                Handler(Looper.getMainLooper()).post {
+                                    runCatching { progressDialog.progress = percent }
+                                }
+                            }
                         }
                     }
-                    output.write(data, 0, count)
                 }
 
-                output.flush()
-                output.close()
-                input.close()
-
                 Handler(Looper.getMainLooper()).post {
-                    progressDialog.dismiss()
-                    installApk(context, apkFile)
+                    dismissSafely(progressDialog)
+                    // The activity may be gone by now (rotation, dark mode, split screen):
+                    // start the installer from the application context.
+                    installApk(context.applicationContext, apkFile)
                 }
             } catch (e: Exception) {
                 Log.e("UpdateChecker", "Download failed", e)
                 Handler(Looper.getMainLooper()).post {
-                    progressDialog.dismiss()
-                    Toast.makeText(context, context.getString(R.string.download_failed, e.message), Toast.LENGTH_LONG).show()
+                    dismissSafely(progressDialog)
+                    val app = context.applicationContext
+                    Toast.makeText(app, LocaleHelper.onAttach(app).getString(R.string.download_failed, e.message), Toast.LENGTH_LONG).show()
                 }
             }
+        }
+    }
+
+    // dismiss() on a dialog whose activity was destroyed meanwhile throws IllegalArgumentException.
+    private fun dismissSafely(dialog: android.app.Dialog) {
+        try {
+            if (dialog.isShowing) dialog.dismiss()
+        } catch (e: Exception) {
+            // window already gone with its activity
         }
     }
 
@@ -264,7 +277,7 @@ object UpdateChecker {
         } catch (e: Exception) {
             Log.e("UpdateChecker", "Install failed", e)
             Handler(Looper.getMainLooper()).post {
-                Toast.makeText(context, context.getString(R.string.install_failed, e.message), Toast.LENGTH_LONG).show()
+                Toast.makeText(context, LocaleHelper.onAttach(context).getString(R.string.install_failed, e.message), Toast.LENGTH_LONG).show()
             }
         }
     }

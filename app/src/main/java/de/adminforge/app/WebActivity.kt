@@ -22,6 +22,9 @@ import android.app.NotificationManager
 
 class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingSharedUris: List<Uri>? = null
+    // Host of the service the user picked in ShareActivity; shared files only go to that site.
+    private var sharedFilesHost: String? = null
 
     // <input type=file> support: without a WebChromeClient file chooser, upload services in the
     // catalog (Secure Upload, Image Upload, Send, SkySend, Airdrop, PDF tools) silently did nothing.
@@ -48,6 +51,12 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
 
         val url = intent.getStringExtra("URL") ?: "https://adminforge.de/"
         val webView = findViewById<WebView>(R.id.webview)
+        if (savedInstanceState == null) {
+            pendingSharedUris = androidx.core.content.IntentCompat
+                .getParcelableArrayListExtra(intent, EXTRA_SHARED_URIS, Uri::class.java)
+                ?.takeIf { it.isNotEmpty() }
+            sharedFilesHost = Uri.parse(url).host
+        }
 
         webView.overScrollMode = WebView.OVER_SCROLL_NEVER
         webView.settings.javaScriptEnabled = true
@@ -160,6 +169,20 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
                 params: FileChooserParams?
             ): Boolean {
                 fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = null
+                // Files shared into the app answer the first picker directly.
+                pendingSharedUris?.let { shared ->
+                    pendingSharedUris = null
+                    // Only the chosen service gets the files. If the user navigated elsewhere
+                    // (link, redirect, SSO) first, drop them and show the normal picker instead.
+                    val pageHost = view?.url?.let { Uri.parse(it).host }
+                    if (pageHost == null || !pageHost.equals(sharedFilesHost, ignoreCase = true)) {
+                        return@let
+                    }
+                    val multiple = params?.mode == FileChooserParams.MODE_OPEN_MULTIPLE
+                    filePathCallback?.onReceiveValue((if (multiple) shared else shared.take(1)).toTypedArray())
+                    return true
+                }
                 fileChooserCallback = filePathCallback
                 return try {
                     fileChooserLauncher.launch(params?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).setType("*/*"))
@@ -208,22 +231,13 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
             overridePendingTransition(0, 0)
         }
         findViewById<LinearLayout>(R.id.btn_news).setOnClickListener {
-            val intent = Intent(this, NewsActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            startActivity(intent)
-            finish()
+            switchTab(Intent(this, NewsActivity::class.java))
         }
         findViewById<LinearLayout>(R.id.btn_status).setOnClickListener {
-            val intent = Intent(this, StatusActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            startActivity(intent)
-            finish()
+            switchTab(Intent(this, StatusActivity::class.java))
         }
         findViewById<LinearLayout>(R.id.btn_donate).setOnClickListener {
-            val intent = Intent(this, DonateActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            startActivity(intent)
-            finish()
+            switchTab(Intent(this, DonateActivity::class.java))
         }
 
     }
@@ -312,33 +326,20 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
                 val webView = findViewById<android.webkit.WebView>(R.id.webview)
                 val currentUrl = webView.url ?: intent.getStringExtra("URL")
                 if (currentUrl != null) {
-                    val browserIntent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(currentUrl))
-                    startActivity(browserIntent)
+                    ServiceActions.openExternal(this, currentUrl)
                 }
                 true
             }
             R.id.action_website -> {
-                val browserIntent = android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://adminforge.de")
-                )
-                startActivity(browserIntent)
+                ServiceActions.openExternal(this, "https://adminforge.de")
                 true
             }
             R.id.action_forum -> {
-                val browserIntent = android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://community.adminforge.de")
-                )
-                startActivity(browserIntent)
+                ServiceActions.openExternal(this, "https://community.adminforge.de")
                 true
             }
             R.id.action_contact -> {
-                val browserIntent = android.content.Intent(
-                    android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://adminforge.de/kontakt/")
-                )
-                startActivity(browserIntent)
+                ServiceActions.openExternal(this, "https://adminforge.de/kontakt/")
                 true
             }
             R.id.action_update -> {
@@ -351,8 +352,7 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
                 true
             }
             R.id.action_git -> {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://git.adminforge.de/adminforge/android-app"))
-                startActivity(intent)
+                ServiceActions.openExternal(this, "https://git.adminforge.de/adminforge/android-app")
                 true
             }
             R.id.action_version -> true
@@ -361,6 +361,9 @@ class WebActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
     }
 
     companion object {
+        /** Files shared into the app (ShareActivity); used to answer the page's first file picker. */
+        const val EXTRA_SHARED_URIS = "SHARED_URIS"
+
         /** Schemes the embedded pages may hand off to other apps. */
         private val EXTERNAL_SCHEMES = setOf(
             "tel", "mailto", "sms", "smsto", "geo", "matrix", "xmpp", "magnet"

@@ -37,9 +37,13 @@ class NotificationWorker(context: Context, params: WorkerParameters) : Coroutine
             )
         }
 
+        private const val KEY_ONESHOT = "oneshot"
+
+        /** Immediate sync; does not extend the polling chain (schedule() keeps that alive). */
         fun runOnce(context: Context) {
             val request = OneTimeWorkRequestBuilder<NotificationWorker>()
                 .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .setInputData(workDataOf(KEY_ONESHOT to true))
                 .build()
             WorkManager.getInstance(context).enqueue(request)
         }
@@ -59,10 +63,6 @@ class NotificationWorker(context: Context, params: WorkerParameters) : Coroutine
         val prefs = applicationContext.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
         if (!prefs.getBoolean("notifications_enabled", false)) return Result.success()
 
-        // Fallback Logic: If UnifiedPush is active, we don't need high-freq periodic polling to save battery.
-        // However, if we aren't using Push, we want it fast (5-10 min).
-        val hasPush = prefs.getString("unified_push_endpoint", null) != null
-        
         try {
             val newsOk = NewsPoller.performFetchSuspend(applicationContext)
             val statusOk = StatusPoller.performFetchSuspend(applicationContext)
@@ -77,8 +77,11 @@ class NotificationWorker(context: Context, params: WorkerParameters) : Coroutine
             // if only the unrelated news feed was failing.
         }
 
-        // Schedule next execution if not triggered by push and notifications are still enabled
-        if (!hasPush && prefs.getBoolean("notifications_enabled", false)) {
+        // Schedule the next poll while notifications are enabled. Always, even with a UnifiedPush
+        // endpoint stored: nothing server-side pushes to it, so skipping polling there silently
+        // ended all notifications. One-shot syncs (runOnce on app start) don't extend the chain,
+        // otherwise every cold start appended another link to it.
+        if (!inputData.getBoolean(KEY_ONESHOT, false) && prefs.getBoolean("notifications_enabled", false)) {
             val nextDelay = if (runAttemptCount > 0) 10L else 5L // Jitter or adjust based on success
 
             val constraints = Constraints.Builder()
@@ -111,9 +114,13 @@ class NotificationWorker(context: Context, params: WorkerParameters) : Coroutine
             val items: List<NewsItem> = Gson().fromJson(cachedNews, object : TypeToken<List<NewsItem>>() {}.type)
             if (items.isNotEmpty()) {
                 val firstItem = items.first()
-                val lastNotifiedLink = prefs.getString("bg_last_notified_news", "")
+                val lastNotifiedLink = prefs.getString("bg_last_notified_news", "") ?: ""
                 if (firstItem.link.isNotEmpty() && firstItem.link != lastNotifiedLink) {
-                    showNotification(100, "Neuer Artikel", firstItem.title, "news")
+                    // First run after enabling: remember the current article instead of
+                    // announcing one the user has most likely seen already.
+                    if (lastNotifiedLink.isNotEmpty()) {
+                        showNotification(100, text().getString(R.string.notif_news_title), firstItem.title, "news")
+                    }
                     prefs.edit().putString("bg_last_notified_news", firstItem.link).apply()
                 }
             }
@@ -125,16 +132,20 @@ class NotificationWorker(context: Context, params: WorkerParameters) : Coroutine
         val lastNotifiedOfflineCount = prefs.getInt("bg_last_notified_offline_count", 0)
 
         if (offlineCount > 0 && offlineCount != lastNotifiedOfflineCount) {
-            val title = if (offlineCount == 1) "adminForge Störung" else "adminForge Störungen"
-            val message = if (offlineCount == 1) "1 Dienst ist offline!" else "$offlineCount Dienste sind offline!"
+            val res = text().resources
+            val title = res.getQuantityString(R.plurals.notif_outage_title, offlineCount)
+            val message = res.getQuantityString(R.plurals.notif_outage_text, offlineCount, offlineCount)
             showNotification(101, title, message, "status")
             
             prefs.edit().putInt("bg_last_notified_offline_count", offlineCount).apply()
         } else if (offlineCount == 0 && lastNotifiedOfflineCount > 0) {
-            showNotification(101, "adminForge Entwarnung", "Alle Systeme sind wieder online!", "status")
+            showNotification(101, text().getString(R.string.notif_all_clear_title), text().getString(R.string.notif_all_clear_text), "status")
             prefs.edit().putInt("bg_last_notified_offline_count", 0).apply()
         }
     }
+
+    // Worker context in the language the user picked in the app, not the system default.
+    private fun text(): Context = LocaleHelper.onAttach(applicationContext)
 
     private fun showNotification(id: Int, title: String, message: String, target: String) {
         val targetActivity = if (target == "status") StatusActivity::class.java else NewsActivity::class.java
