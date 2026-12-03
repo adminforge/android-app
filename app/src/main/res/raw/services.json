@@ -6,7 +6,7 @@
    "icon": "📶",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/06/dnsforge.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/06/dnsforge.png",
      "title": "DNS Resolver ⚡",
      "desc": "Zensurfreier DNS Resolver ohne Logging, dafür mit Werbeblocker.",
      "url": "https://dnsforge.de",
@@ -17,7 +17,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2021/07/ddns.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2021/07/ddns.png",
      "title": "DynDNS",
      "desc": "Einen festen Domainnamen deiner dynamischen IP zuweisen.",
      "url": "https://noip.at",
@@ -28,7 +28,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2021/07/librespeed.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2021/07/librespeed.png",
      "title": "Speedtest",
      "desc": "Teste deine Internet Bandbreite über den Browser.",
      "url": "https://bandspeed.de",
@@ -39,7 +39,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/ipinfo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/ipinfo.png",
      "title": "IP Info",
      "desc": "Zeigt dir deine IP-Adresse, Land, AS-Nummer und deinen User-Agent an.",
      "url": "https://ipwho.de",
@@ -50,7 +50,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2021/07/stun.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2021/07/stun.png",
      "title": "STUN Server ⚡",
      "desc": "stun:relay.adminforge.de:443 stun:relay2.adminforge.de:443",
      "url": "service-stun-server",
@@ -61,7 +61,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/fediverse-1.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/fediverse-1.png",
      "title": "ActivityPub Relay",
      "desc": "Ein ActivityPub Relais für das deutschsprachige Fediverse.",
      "url": "https://relay.kanoa.de",
@@ -72,7 +72,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/10/chrony.jpg",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/10/chrony.jpg",
      "title": "NTP Server ⚡",
      "desc": "Freie Zeitserver für eine höchstmögliche genaue Zeitsynchronisation.",
      "url": "service-ntp",
@@ -83,7 +83,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/12/foss_warn.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/12/foss_warn.png",
      "title": "FOSS Public Alert Server",
      "desc": "Erhalte weltweit Katastrophenwarnungen.",
      "url": "https://alerts.adminforge.de",
@@ -102,7 +102,7 @@
    "icon": "☁️",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/favicon.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/favicon.png",
      "title": "Gruble Suche ⚡",
      "desc": "Eine privatsphären-respektierende Metasuchmaschine.",
      "url": "https://www.gruble.de",
@@ -113,7 +113,7 @@
      "nameEn": "Gruble Search"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/nextcloud.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/nextcloud.png",
      "title": "Nextcloud 🔐",
      "desc": "Dein Cloud-Speicher, Messenger, Adressbuch, Kalender, Notizblock u.v.m.",
      "url": "https://my.adminforge.de",
@@ -124,7 +124,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/07/giebelworkspace-icon-192.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/07/giebelworkspace-icon-192.png",
      "title": "giebelWORKSPACE 📢",
      "desc": "Dein voll verwalteter digitaler Arbeitsplatz: Dateien, E-Mail, Office, Chat und Videoanrufe.",
      "url": "https://giebelworkspace.de/",
@@ -135,7 +135,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/mobilize.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/mobilize.png",
      "title": "Events 🔐",
      "desc": "Veranstaltungen finden, planen und organisieren.",
      "url": "https://mobilize.adminforge.de",
@@ -146,7 +146,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/lstu.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/lstu.png",
      "title": "URL shortener",
      "desc": "Kurz-URL-Dienst, aus langen Internetadressen werden kurze.",
      "url": "https://tny.lv",
@@ -157,7 +157,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/02/bentopdf.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/02/bentopdf.png",
      "title": "PDF Tools",
      "desc": "PDF Dokumente zusammenführen, Seiten extrahieren u.v.m.",
      "url": "https://pdf.adminforge.de",
@@ -168,7 +168,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/tandoor.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/tandoor.png",
      "title": "Rezepte",
      "desc": "Rezepte schnell, einfach und strukturiert sammeln und teilen.",
      "url": "https://rezepte.adminforge.de",
@@ -179,7 +179,7 @@
      "nameEn": "Recipes"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/09/wishthis.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/09/wishthis.png",
      "title": "Wunschliste",
      "desc": "Erstellen, verwalten und anzeigen Deiner Wünsche für jede Art von Anlass.",
      "url": "https://wunschliste.adminforge.de",
@@ -190,7 +190,7 @@
      "nameEn": "Wishlist"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/01/ente.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/01/ente.png",
      "title": "Ente",
      "desc": "Sichere verschlüsselt deine Fotos, Videos und synchronisiere deine 2FA Codes.",
      "url": "https://erpel.cloud",
@@ -201,7 +201,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/04/flohmarkt.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/04/flohmarkt.png",
      "title": "Flohmarkt",
      "desc": "Mit Flohmarkt habt ihr eine quelloffene Alternative zu eBay.",
      "url": "https://flohmarkt.adminforge.de",
@@ -212,7 +212,7 @@
      "nameEn": "Flea Market"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/01/wanderer.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/01/wanderer.png",
      "title": "Wanderer 🔐",
      "desc": "Plane deine Wanderwege und Touren, lade deine aufgezeichnete GPS-Tracks hoch.",
      "url": "https://wanderer.adminforge.de/",
@@ -223,7 +223,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/01/adventurelog.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/01/adventurelog.png",
      "title": "AdventureLog 🔐",
      "desc": "Halte deine Abenteuer als persönliche, mit GPS-Daten angereicherte Tour- und Reiselogbücher fest.",
      "url": "https://adventure.adminforge.de",
@@ -234,7 +234,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/01/logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/01/logo.png",
      "title": "KitchenOwl 🔐",
      "desc": "Erstelle, speichere und teile deine eigenen Rezepte. Mache eine Einkaufsliste und halte deine Finanzen im Blick.",
      "url": "https://kitchen.adminforge.de",
@@ -245,7 +245,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/05/fittrackee.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/05/fittrackee.png",
      "title": "FitTrackee",
      "desc": "Outdoor-Tracks hochladen, Statistiken analysieren und Workouts gefiltert auf Karten anzeigen.",
      "url": "https://fit.adminforge.de",
@@ -256,7 +256,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/09/dawarich_logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/09/dawarich_logo.png",
      "title": "Dawarich 🔐",
      "desc": "Eine Alternative zu Google Maps Timeline: Deinen eigenen Standortverlauf aufzeichnen und visualisieren.",
      "url": "https://dawarich.adminforge.de",
@@ -274,7 +274,7 @@
    "icon": "#️⃣",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2022/11/mastodon.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2022/11/mastodon.png",
      "title": "Mastodon 🔐",
      "desc": "Mastodon ist eine dezentrale Alternative zu Twitter.",
      "url": "https://kanoa.de",
@@ -285,7 +285,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/matrix-1.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/matrix-1.png",
      "title": "Matrix 🔐",
      "desc": "Dezentraler Messenger für Ende-zu-Ende verschlüsselte Nachrichten.",
      "url": "https://nope.chat",
@@ -296,7 +296,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/simplex.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/simplex.png",
      "title": "SimpleX Chat ⚡",
      "desc": "Privatsphäre neu definiert: Der erste Messenger ohne Nutzerkennungen!",
      "url": "https://simplex.adminforge.de",
@@ -307,7 +307,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/opentalk.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/opentalk.png",
      "title": "OpenTalk 🔐",
      "desc": "Videokonferenzen abhalten mit Bildschirmfreigabe und Whiteboard.",
      "url": "https://teamjoin.de",
@@ -318,7 +318,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/unbox_icon_logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/unbox_icon_logo.png",
      "title": "Anonym Mail",
      "desc": "Schütze deinen Posteingang mit unbox.at E-Mail-Aliasnamen.",
      "url": "https://unbox.at",
@@ -329,7 +329,7 @@
      "nameEn": "Anonymous Mail"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/03/mollysocket.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/03/mollysocket.png",
      "title": "MollySocket (Signal)",
      "desc": "MollySocket ermöglicht es, Signal-Benachrichtigungen über UnifiedPush zu erhalten.",
      "url": "service-mollysocket",
@@ -340,7 +340,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/01/pixelfed-icon-1.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/01/pixelfed-icon-1.png",
      "title": "Pixelfed",
      "desc": "Pixelfed ist eine dezentrale Alternative zu Instagram.",
      "url": "https://pixelshot.it",
@@ -351,7 +351,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/01/linklist.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/01/linklist.png",
      "title": "LinkStack",
      "desc": "Alle deine wichtigen Links an einem Ort verwalten.",
      "url": "https://linklist.me",
@@ -362,7 +362,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/02/peertube.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/02/peertube.png",
      "title": "PeerTube 🔐",
      "desc": "PeerTube ist eine dezentrale Alternative zu YouTube.",
      "url": "https://clip.place",
@@ -373,7 +373,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/04/deltachat-logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/04/deltachat-logo.png",
      "title": "DeltaChat (Relay)",
      "desc": "Dezentraler Messenger für Ende-zu-Ende verschlüsselte Nachrichten.",
      "url": "https://chat.adminforge.de/",
@@ -384,7 +384,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/04/mail-logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/04/mail-logo.png",
      "title": "adminForge Mail",
      "desc": "Sicheres E-Mail Hosting für Privatsphäre-Enthusiasten.",
      "url": "https://mail.adminforge.de/",
@@ -395,7 +395,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/04/fedisuite.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/04/fedisuite.png",
      "title": "FediSuite",
      "desc": "Alle deine Fediverse-Accounts an einem Ort.",
      "url": "https://fedi.adminforge.de/",
@@ -406,7 +406,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/11/adminflux-symbol-512.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/11/adminflux-symbol-512.png",
      "title": "Fluxer 🔐",
      "desc": "Fluxer ist eine freie, quelloffene Alternative zu Discord.",
      "url": "https://adminflux.de/",
@@ -425,7 +425,7 @@
    "icon": "🏭",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/pastebin.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/pastebin.png",
      "title": "Pastebin",
      "desc": "Texte, Passwörter oder Code Schnipsel verschlüsselt teilen.",
      "url": "https://notebin.de",
@@ -436,7 +436,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/hedgedoc.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/hedgedoc.png",
      "title": "Notizen 🔐",
      "desc": "Gemeinsam in Echtzeit an Notizen arbeiten.",
      "url": "https://doc.adminforge.de",
@@ -447,7 +447,7 @@
      "nameEn": "Notes"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/cryptpad.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/cryptpad.png",
      "title": "CryptPad",
      "desc": "Office Suite für ein Ende-zu-Ende-verschlüsseltes Zusammenarbeit.",
      "url": "https://cryptpad.adminforge.de",
@@ -458,7 +458,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/ethercalc.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/ethercalc.png",
      "title": "Calc",
      "desc": "Gemeinschaftlich in Echtzeit im Webrowser an Tabellen arbeiten.",
      "url": "https://calc.adminforge.de",
@@ -469,7 +469,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/etherpad.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/etherpad.png",
      "title": "Pad",
      "desc": "Gemeinschaftlich in Echtzeit im Webrowser an Doc’s arbeiten.",
      "url": "https://pad.adminforge.de",
@@ -480,7 +480,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/wekan.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/wekan.png",
      "title": "Projekt Board 🔐",
      "desc": "Projektmanagement im Kanban-Stil.",
      "url": "https://kanban.adminforge.de",
@@ -491,7 +491,7 @@
      "nameEn": "Project Board"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/07/trashmail.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/07/trashmail.png",
      "title": "Trash Mail",
      "desc": "Temporäre E-Mail-Adressen für bspw. Anmeldungen in Foren.",
      "url": "https://mailhole.de",
@@ -502,7 +502,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/wbo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/wbo.png",
      "title": "Whiteboard",
      "desc": "Gemeinsam in Echtzeit an einem Whiteboard arbeiten.",
      "url": "https://paint.adminforge.de",
@@ -513,7 +513,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/vikunja.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/vikunja.png",
      "title": "ToDo App 🔐",
      "desc": "Organisiere all deine Aufgaben in Listen.",
      "url": "https://tasks.adminforge.de",
@@ -524,7 +524,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/draw.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/draw.png",
      "title": "Diagramme",
      "desc": "Whiteboarding und Diagrammerstellung.",
      "url": "https://draw.adminforge.de",
@@ -535,7 +535,7 @@
      "nameEn": "Diagrams"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/gitea.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/gitea.png",
      "title": "Git 🔐",
      "desc": "Ein Heim für deine Projekte.",
      "url": "https://git.adminforge.de",
@@ -546,7 +546,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/08/it-tools.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/08/it-tools.png",
      "title": "IT Tools",
      "desc": "Sammlung praktischer Online-Tools.",
      "url": "https://tools.adminforge.de/",
@@ -557,7 +557,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/04/documenso.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/04/documenso.png",
      "title": "Documenso 🔐",
      "desc": "Alternative zu DocuSign. PDF Dokumente signieren lassen.",
      "url": "https://sign.adminforge.de",
@@ -568,7 +568,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/04/mini-qr.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/04/mini-qr.png",
      "title": "Mini QR Code Generator",
      "desc": "Eine App zum Erstellen schöner QR-Codes und zum Scannen verschiedener QR-Code-Typen.",
      "url": "https://qr.adminforge.de",
@@ -579,7 +579,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/07/asciinema-logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/07/asciinema-logo.png",
      "title": "asciinema",
      "desc": "Terminalsitzungen aufzeichnen, streamen und teilen.",
      "url": "https://asciinema.adminforge.de",
@@ -597,7 +597,7 @@
    "icon": "📂",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/lufi.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/lufi.png",
      "title": "Secure Upload",
      "desc": "Dateien, Texte, Bilder, Videos einfach und verschlüsselt teilen.",
      "url": "https://upload.adminforge.de",
@@ -608,7 +608,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/psitransfer.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/psitransfer.png",
      "title": "NowTransfer Upload",
      "desc": "Dateien, Texte, Bilder, Videos einfach und schnell teilen.",
      "url": "https://nowtransfer.de",
@@ -619,7 +619,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/lutim.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/lutim.png",
      "title": "Image Upload",
      "desc": "Bilder einzeln oder in Massen verschlüsselt über das Internet teilen.",
      "url": "https://img.adminforge.de",
@@ -630,7 +630,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/snapdrop.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/snapdrop.png",
      "title": "Airdrop",
      "desc": "Dateien im Heimnetzwerk vollständig über den Browser austauschen.",
      "url": "https://dropfile.at",
@@ -641,7 +641,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/send.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/send.png",
      "title": "Firefox Send",
      "desc": "Dateien sicher End-to-End-verschlüsselt mit anderne teilen.",
      "url": "https://send.adminforge.de",
@@ -652,7 +652,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/magic-wormhole.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/magic-wormhole.png",
      "title": "Magic Wormhole",
      "desc": "Dinge sicher mit dem Wormhole Relay Server von einem Computer zum anderen übertragen.",
      "url": "https://wormhole.adminforge.de",
@@ -663,7 +663,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/transfer.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/transfer.png",
      "title": "cURL Dateiupload",
      "desc": "Einfache Freigabe von Dateien über die Befehlszeile.",
      "url": "https://transfer.adminforge.de",
@@ -674,7 +674,7 @@
      "nameEn": "cURL File Upload"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2026/05/logo-skysend.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2026/05/logo-skysend.png",
      "title": "SkySend",
      "desc": "Teile Dateien, Notizen und Passwörter Ende-zu-Ende verschlüsselt mit anderen.",
      "url": "https://share.adminforge.de",
@@ -692,7 +692,7 @@
    "icon": "🔒",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/bitwarden.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/bitwarden.png",
      "title": "Bitwarden Password Manager",
      "desc": "Passwörter verschlüsselt auf sämtlichen Geräten verwalten.",
      "url": "https://pwbox.de",
@@ -703,7 +703,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/vaultwarden-1.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/vaultwarden-1.png",
      "title": "Vaultwarden Password Manager",
      "desc": "Passwörter verschlüsselt auf sämtlichen Geräten mit mehr Features verwalten.",
      "url": "https://vault.pwbox.de",
@@ -714,7 +714,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/password.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/password.png",
      "title": "Password Exchange",
      "desc": "Sicher Passwörter austauschen.",
      "url": "https://pw.adminforge.de",
@@ -725,7 +725,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/hat.sh_.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/hat.sh_.png",
      "title": "Hat.sh",
      "desc": "Einfache, schnelle, sichere Client-seitige Dateiverschlüsselung.",
      "url": "https://hat.adminforge.de",
@@ -736,7 +736,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/04/pwpush.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/04/pwpush.png",
      "title": "Password Pusher",
      "desc": "Push–Passwörter, Text, Dateien oder URLs, die automatisch ablaufen und sich selbst löschen.",
      "url": "https://pwpush.adminforge.de/",
@@ -754,7 +754,7 @@
    "icon": "👨‍🏫",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/libretranslate-1.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/libretranslate-1.png",
      "title": "Übersetzen",
      "desc": "Bis zu 10.000 Zeichen lange Texte übersetzen.",
      "url": "https://translate.adminforge.de",
@@ -765,7 +765,7 @@
      "nameEn": "Translate"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/07/mozhi.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/07/mozhi.png",
      "title": "Multi Translate",
      "desc": "Alternatives Google/DeepL/DuckDuckGo-Translate-Frontend ohne Tracking.",
      "url": "https://mozhi.adminforge.de/",
@@ -776,7 +776,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/framadate.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/framadate.png",
      "title": "Umfragen",
      "desc": "Umfragen erstellen oder einen gemeinsamen Termin finden.",
      "url": "https://whatapoll.de",
@@ -787,7 +787,7 @@
      "nameEn": "Polls"
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/02/bookstack.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/02/bookstack.png",
      "title": "BookStack Wiki 🔐",
      "desc": "Lege deine Informationen geordnet in Büchern mit Seiten ab.",
      "url": "https://bookstack.adminforge.de",
@@ -798,7 +798,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/03/LanguageTool_Logo.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/03/LanguageTool_Logo.png",
      "title": "Rechtschreibprüfung",
      "desc": "LanguageTool ist eine KI-basierte Komma-, Grammatik- und Rechtschreibprüfung.",
      "url": "service-languagetool",
@@ -816,7 +816,7 @@
    "icon": "📰",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/freshrss.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/freshrss.png",
      "title": "RSS Reader",
      "desc": "Fresh-RSS ist ein wundervoller web-basierter Feed Reader.",
      "url": "https://frss.adminforge.de",
@@ -827,7 +827,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/linkwarden.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/linkwarden.png",
      "title": "Linkwarden Bookmark Manager 🔐",
      "desc": "Lesezeichenmanager zum gemeinsamen sammeln und organisieren von Webseiten.",
      "url": "https://links.adminforge.de",
@@ -838,7 +838,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/02/wallabag.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/02/wallabag.png",
      "title": "Wallabag – Read them later",
      "desc": "Mit Wallabag könnt ihr interessante Artikel ablegen und einfach später lesen.",
      "url": "https://bag.adminforge.de",
@@ -849,7 +849,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2025/04/linkding.jpg",
+     "logo": "https://adminforge.de/wp-content/uploads/2025/04/linkding.jpg",
      "title": "linkding 🔐",
      "desc": "linkding ist ein Lesezeichen–Manager mit Firefox und Chrome Erweiterung.",
      "url": "https://linkding.adminforge.de",
@@ -867,7 +867,7 @@
    "icon": "🔔",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/ntfy.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/ntfy.png",
      "title": "Ntfy Push ⚡",
      "desc": "UnifiedPush Nachrichtendienst, sendet und empfängt in Echtzeit.",
      "url": "https://ntfy.adminforge.de",
@@ -878,7 +878,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/gotify.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/gotify.png",
      "title": "Gotify Push",
      "desc": "Nachrichtendienst zum Senden und Empfangen in Echtzeit.",
      "url": "https://push.adminforge.de",
@@ -896,7 +896,7 @@
    "icon": "🖥️",
    "services": [
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/rustdesk.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/rustdesk.png",
      "title": "RustDesk",
      "desc": "Remote-Desktop-Software als echte Alternative zu TeamViewer.",
      "url": "https://deskforge.de",
@@ -907,7 +907,7 @@
      "nameEn": ""
     },
     {
-     "logo": "https://backend.adminforge.de/wp-content/uploads/2024/01/remotely.png",
+     "logo": "https://adminforge.de/wp-content/uploads/2024/01/remotely.png",
      "title": "Remote Desktop",
      "desc": "Fernwartungs-Software um Benutzer aus der Ferne zu helfen.",
      "url": "https://remote.adminforge.de",

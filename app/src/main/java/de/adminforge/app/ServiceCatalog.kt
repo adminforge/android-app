@@ -172,11 +172,17 @@ object ServiceCatalog {
     // Absolute logo URLs must be https (no cleartext fetches, no odd schemes).
     private fun logoUrl(logo: String): String = when {
         logo.isBlank() -> ""
+        WP_HOST.containsMatchIn(logo) -> WP_HOST.replace(logo, SITE)
         logo.startsWith("https://") -> logo
         logo.contains("://") || logo.startsWith("//") -> ""
         logo.startsWith("assets/") -> SITE + logo
         else -> SITE + "assets/img/logos/" + logo
     }
+
+    // Older catalogs (bundled snapshot, caches from earlier API versions) list logos on the WordPress
+    // host. adminforge.de serves the same /wp-content/uploads paths itself, so the app never needs to
+    // contact backend.adminforge.de.
+    private val WP_HOST = Regex("^https?://backend\\.adminforge\\.de/", RegexOption.IGNORE_CASE)
 
     private fun stripFlags(title: String): String =
         title.replace(Regex("[\\x{2300}-\\x{23FF}\\x{2600}-\\x{27BF}\\x{1F300}-\\x{1FAFF}\\x{FE0F}\\x{200D}]"), "")

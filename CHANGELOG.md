@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.02.4] - 2026-12-02
+### Fixed
+- **Icons after an offline start:** if the app was opened without internet, the service icons stayed empty until the list was rendered again (scrolling a search, restarting the app). The start page now watches the network while it is visible and loads the missing icons once a connection with working internet is back (once per new connection; icons already loaded or in flight are not requested again).
+
+## [2026.12.02.3] - 2026-12-02
+### Changed
+- **Service icons only from adminforge.de:** the bundled catalog and any older cached catalog listed the logos on the WordPress host (backend.adminforge.de). adminforge.de now serves the same `/wp-content/uploads` paths itself, so the app rewrites such logo URLs to adminforge.de and never contacts the WordPress host. The bundled catalog was updated accordingly.
+
 ## [2026.12.02.2] - 2026-12-02
 ### Changed
 - **Version = release date:** `YEAR.MONTH.DAY` of the release (`2026.12.02`); further releases on the same day get `.2`, `.3` … appended. The build number (`versionCode`) is date-coded as well, `YYYYMMDDNN` (this release: 2026120202). The menu shows only the version, e.g. "v2026.12.02.2". Updates are compared by build number only, so updating from 1.3.x or 2026.12.x works as usual. (Replaces the short-lived 2026.12.02 build 391.)

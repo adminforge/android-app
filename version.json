@@ -1,6 +1,6 @@
 {
-  "versionCode": 2026120202,
-  "versionName": "2026.12.02.2",
-  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v2026.12.02.2/adminforge-v2026.12.02.2.apk",
-  "notes": "v2026.12.02.2 Release\n\n- Tapping Home no longer slides the start page in; switching screens is instant\n- Version numbers follow the release date (year.month.day, then .2, .3 for further releases that day)\n- Services and news stay visible while adminforge.de is unreachable\n- New services and news show up right away; unchanged data is no longer downloaded again"
+  "versionCode": 2026120204,
+  "versionName": "2026.12.02.4",
+  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v2026.12.02.4/adminforge-v2026.12.02.4.apk",
+  "notes": "v2026.12.02.4 Release\n\n- Service icons that could not load while offline appear as soon as the connection is back\n- Service icons are loaded from adminforge.de only\n- Tapping Home no longer slides the start page in; switching screens is instant"
 }

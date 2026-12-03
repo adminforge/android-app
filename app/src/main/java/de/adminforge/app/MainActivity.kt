@@ -17,6 +17,9 @@ import java.util.concurrent.TimeUnit
 import android.content.Context
 import android.content.SharedPreferences
 import android.app.NotificationManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 
 
 class MainActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener {
@@ -132,6 +135,8 @@ class MainActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
                             refreshListFunc?.invoke(currentQuery)
                         }
                         
+                        // The URL in the tag lets reloadMissingIcons() retry it once the network is back.
+                        iconView.tag = service.iconUrl
                         IconCache.load(this, service.iconUrl) { iconView.setImageBitmap(it) }
 
                         view.setOnClickListener { ServiceActions.openInApp(this, service.link) }
@@ -281,6 +286,55 @@ class MainActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
             }
         }
 
+    }
+
+    // Icons that failed to load (e.g. the app was started offline) stay empty; nothing would
+    // retry them until the list is rendered again. Watch the default network and fill in empty
+    // icons once it has validated internet access.
+    private var lastValidatedNetwork: Network? = null
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+            if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return
+            runOnUiThread {
+                // Capabilities change often (signal strength etc.); act once per network.
+                if (network == lastValidatedNetwork || isFinishing || isDestroyed) return@runOnUiThread
+                lastValidatedNetwork = network
+                reloadMissingIcons()
+            }
+        }
+
+        override fun onLost(network: Network) {
+            runOnUiThread { if (network == lastValidatedNetwork) lastValidatedNetwork = null }
+        }
+    }
+
+    private fun reloadMissingIcons() {
+        val container = findViewById<LinearLayout>(R.id.items_container) ?: return
+        for (i in 0 until container.childCount) {
+            val iconView = container.getChildAt(i).findViewById<ImageView>(R.id.service_icon) ?: continue
+            val url = iconView.tag as? String ?: continue
+            if (iconView.drawable == null && url.isNotBlank()) {
+                IconCache.load(this, url) { iconView.setImageBitmap(it) }
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        try {
+            getSystemService(ConnectivityManager::class.java)?.registerDefaultNetworkCallback(networkCallback)
+        } catch (e: Exception) {
+            // Registration can fail on some devices (callback limit); icons then load on the next render.
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        lastValidatedNetwork = null
+        try {
+            getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(networkCallback)
+        } catch (e: Exception) {
+        }
     }
 
     override fun onStatusUpdated() {
