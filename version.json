@@ -1,6 +1,6 @@
 {
-  "versionCode": 2026120204,
-  "versionName": "2026.12.02.4",
-  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v2026.12.02.4/adminforge-v2026.12.02.4.apk",
-  "notes": "v2026.12.02.4 Release\n\n- Service icons that could not load while offline appear as soon as the connection is back\n- Service icons are loaded from adminforge.de only\n- Tapping Home no longer slides the start page in; switching screens is instant"
+  "versionCode": 2026120502,
+  "versionName": "2026.12.05.2",
+  "downloadUrl": "https://git.adminforge.de/adminforge/android-app/releases/download/v2026.12.05.2/adminforge-v2026.12.05.2.apk",
+  "notes": "v2026.12.05.2 Release\n\n- Share links, text, images and files to every fitting adminForge service, grouped and with recently used ones on top\n- Recently used services appear directly in Android's share menu (Direct Share)\n- Shared text is filled straight into the service\n- Downloads in the in-app browser are saved to the Download folder (Send, SkySend, hat.sh, QR codes, CryptPad, draw.io …)\n- Notification icon in the shape of the round adminForge logo"
 }

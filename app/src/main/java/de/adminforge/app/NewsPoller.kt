@@ -60,8 +60,23 @@ object NewsPoller {
             appContext = context.applicationContext
             performFetch()
             handler.postDelayed(pollRunnable, 10 * 60 * 1000)
+        } else if (needsRefreshOnOpen()) {
+            // Polling already runs for another screen (tab switch): refresh if the last result
+            // failed or is older than a minute, so News never sits on a spinner or old data.
+            appContext = context.applicationContext
+            performFetch()
         }
     }
+
+    // Main thread only.
+    private var fetching = false
+    private var lastFetchOk = false
+    private var lastFetchAt = 0L
+
+    private fun needsRefreshOnOpen(): Boolean = !fetching &&
+        (!lastFetchOk || android.os.SystemClock.elapsedRealtime() - lastFetchAt > REFRESH_ON_OPEN_MS)
+
+    private const val REFRESH_ON_OPEN_MS = 60 * 1000L
 
     fun stop() {
         activeActivities--
@@ -124,9 +139,13 @@ object NewsPoller {
 
     private fun performFetch() {
         val ctx = appContext ?: return
+        fetching = true
+        lastFetchAt = android.os.SystemClock.elapsedRealtime()
         thread {
             val ok = fetch(ctx)
             handler.post {
+                fetching = false
+                lastFetchOk = ok
                 if (ok) listeners.forEach { it.onNewsUpdated() } else listeners.forEach { it.onNewsUpdateFailed() }
             }
         }

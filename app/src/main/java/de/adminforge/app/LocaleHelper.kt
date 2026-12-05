@@ -28,6 +28,11 @@ object LocaleHelper {
     fun setLocale(context: Context, language: String): Context {
         persist(context, language)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language))
+        if (language.isBlank()) {
+            // Back to the system language: nothing stored, no override.
+            Locale.setDefault(android.content.res.Resources.getSystem().configuration.locales[0])
+            return context
+        }
         return updateResources(context, language)
     }
 

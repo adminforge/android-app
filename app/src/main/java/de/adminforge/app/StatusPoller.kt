@@ -64,8 +64,22 @@ object StatusPoller {
             // Pass context to performFetch for SharedPreferences
             performFetch(context.applicationContext)
             handler.postDelayed(pollRunnable, 10 * 60 * 1000)
+        } else if (needsRefreshOnOpen()) {
+            // Polling already runs for another screen (tab switch): refresh if the last result
+            // failed or is older than a minute, so Status never sits on a spinner or old data.
+            performFetch(context.applicationContext)
         }
     }
+
+    // Main thread only.
+    private var fetching = false
+    private var lastFetchOk = false
+    private var lastFetchAt = 0L
+
+    private fun needsRefreshOnOpen(): Boolean = !fetching &&
+        (!lastFetchOk || android.os.SystemClock.elapsedRealtime() - lastFetchAt > REFRESH_ON_OPEN_MS)
+
+    private const val REFRESH_ON_OPEN_MS = 60 * 1000L
 
     fun stop() {
         activeActivities--
@@ -266,6 +280,8 @@ object StatusPoller {
         val ctx = context?.applicationContext ?: return
         appContext = ctx
         
+        fetching = true
+        lastFetchAt = android.os.SystemClock.elapsedRealtime()
         thread {
             try {
                 val schemaJson = fetchWithTimeout("https://status.adminforge.de/api/status-page/adminforge")
@@ -279,11 +295,15 @@ object StatusPoller {
                 editor.apply()
 
                 handler.post {
+                    fetching = false
+                    lastFetchOk = true
                     listeners.forEach { it.onStatusUpdated() }
                 }
             } catch (e: Exception) {
                 Log.e("StatusPoller", "Error fetching status", e)
                 handler.post {
+                    fetching = false
+                    lastFetchOk = false
                     listeners.forEach { it.onStatusUpdateFailed() }
                 }
             }

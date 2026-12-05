@@ -67,6 +67,7 @@
     <string name="news_unread_plural">%d neue Artikel</string>
     <string name="status_partial_outage">Teilweise eingeschränkter Dienst</string>
     <string name="status_all_ok">Alle Systeme funktionsfähig</string>
+    <string name="status_unknown">Status derzeit unbekannt</string>
     <string name="status_incident">Störung</string>
     <string name="no_services_found">Keine Dienste gefunden</string>
 
@@ -88,7 +89,7 @@
     <string name="badge_recommended">Empfehlung</string>
     <string name="badge_shutting_down">Wird abgeschaltet</string>
     <string name="dns_setup">Privates DNS einrichten</string>
-    <string name="dns_setup_copy_and_open">Kopieren &amp; einrichten</string>
+    <string name="dns_setup_copy_and_open">Einrichten</string>
     <string name="dns_setup_open_site">dnsforge.de öffnen</string>
     <string name="dns_setup_unsupported">Privates DNS gibt es ab Android 9. Auf diesem Gerät richtest du dnsforge.de pro App oder im Router ein – die Webseite erklärt, wie.</string>
     <string name="dns_status_active">Aktiv: %1$s ✓</string>
@@ -108,7 +109,7 @@
     <string name="share_target_label">adminForge</string>
     <string name="share_text_title">Text teilen mit …</string>
     <string name="share_files_title">Dateien teilen mit …</string>
-    <string name="share_text_copied">Text kopiert – im Dienst einfügen</string>
+    <string name="share_text_copied">Text wird eingefügt – liegt auch in der Zwischenablage</string>
     <string name="share_files_hint">Tippe im Dienst auf „Datei auswählen“ – deine geteilte Datei wird automatisch übernommen</string>
     <string name="share_files_no_access">Die geteilte Datei konnte nicht gelesen werden.</string>
     <string name="notif_channel_name">adminForge-Alarme</string>
@@ -129,4 +130,41 @@
     <string name="distributor_find_title">Distributor finden</string>
     <string name="distributor_other">Andere</string>
     <string name="distributor_find_message">UnifiedPush benötigt eine Distributor-App.\n\nEmpfohlene Apps:\n• ntfy (empfohlen, einfach zu nutzen)\n• Gotify (eigenes Hosting)\n• Nextcloud (UnifiedPush-App)\n\nLinks zum Download:</string>
+
+    <!-- In-app browser downloads -->
+    <string name="download_started">Download gestartet: %s</string>
+    <string name="download_saved">Gespeichert: %s</string>
+    <string name="download_open">Öffnen</string>
+    <string name="download_save_failed">Download konnte nicht gespeichert werden</string>
+    <string name="download_too_large">Datei zu groß (max. %d MB)</string>
+    <string name="download_permission_denied">Zum Speichern von Downloads wird die Speicherberechtigung benötigt</string>
+    <string name="share_link_title">Link teilen mit …</string>
+    <string name="share_section_recent">Zuletzt genutzt</string>
+    <string name="share_section_post">Veröffentlichen</string>
+    <string name="share_section_save">Speichern &amp; Lesen</string>
+    <string name="share_section_send">Weitergeben</string>
+    <string name="share_section_tools">Werkzeuge</string>
+    <string name="share_act_shorten">Link kürzen</string>
+    <string name="share_act_post">Als Beitrag teilen</string>
+    <string name="share_act_read_later">Später lesen</string>
+    <string name="share_act_bookmark">Als Lesezeichen speichern</string>
+    <string name="share_act_bookmark_paste">Lesezeichen – Link wird kopiert</string>
+    <string name="share_act_encrypted">Verschlüsselt teilen</string>
+    <string name="share_act_expiring">Mit Ablaufdatum teilen</string>
+    <string name="share_act_password">Passwort sicher weitergeben</string>
+    <string name="share_act_e2e">Ende-zu-Ende verschlüsselt teilen</string>
+    <string name="share_act_translate">Text übersetzen</string>
+    <string name="share_act_translate_multi">Übersetzen mit Google/DeepL</string>
+    <string name="share_act_qr">Als QR-Code</string>
+    <string name="share_act_send_encrypted">Verschlüsselt senden</string>
+    <string name="share_act_upload_link">Hochladen und Link teilen</string>
+    <string name="share_act_quick_transfer">Schnell übertragen</string>
+    <string name="share_act_local_device">An ein Gerät im WLAN senden</string>
+    <string name="share_act_encrypt_file">Datei verschlüsseln</string>
+    <string name="share_act_cloud">In Nextcloud speichern</string>
+    <string name="share_act_image_upload">Bild hochladen</string>
+    <string name="share_act_photo_post">Foto posten</string>
+    <string name="share_act_pdf_tools">PDF bearbeiten</string>
+    <string name="share_act_sign">Zum Unterschreiben senden</string>
+    <string name="share_text_paste">Text kopiert – im Dienst einfügen</string>
 </resources>

@@ -47,6 +47,15 @@ class NewsActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
 
         setupBottomNavigation()
 
+        // Opening News marks everything as seen, however the screen was reached (Home, another
+        // tab, the in-app browser or the notification), not only via the Home tab.
+        if (savedInstanceState == null) {
+            prefs.edit().putInt("unread_news_count", 0).apply()
+            try {
+                (getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager).cancel(100)
+            } catch (e: Exception) {}
+        }
+
         findViewById<TextView>(R.id.btn_clear_news).setOnClickListener {
             prefs.edit().putInt("unread_news_count", 0).apply()
             updateUnreadBadge()
@@ -201,16 +210,28 @@ class NewsActivity : BaseActivity(), StatusPoller.Listener, NewsPoller.Listener 
         }
     }
 
-    // Moved fetchNews method to NewsPoller.kt
+    // The feed's RFC 822 date ("Fri, 27 Nov 2026 09:56:04 +0000") is English and to the second;
+    // show the date only, in the app's language ("27.11.2026" / "Nov 27, 2026").
+    private fun formatDate(raw: String): String = try {
+        val parsed = java.text.SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss Z", java.util.Locale.US).parse(raw.trim())
+        java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, resources.configuration.locales[0]).format(parsed!!)
+    } catch (e: Exception) {
+        raw.substringBefore("+0000").trim()
+    }
+
     private fun renderNews(items: List<NewsItem>) {
         findViewById<ProgressBar>(R.id.progress_bar).visibility = View.GONE
         val container = findViewById<LinearLayout>(R.id.items_container)
         container.removeAllViews()
         val inflater = LayoutInflater.from(this)
+        // The newest article is on screen now: the background worker must not announce it later.
+        items.firstOrNull()?.link?.takeIf { it.isNotEmpty() }?.let {
+            prefs.edit().putString("bg_last_notified_news", it).apply()
+        }
         for (item in items) {
             val view = inflater.inflate(R.layout.item_news, container, false)
             view.findViewById<TextView>(R.id.news_title).text = item.title
-            view.findViewById<TextView>(R.id.news_date).text = item.date.substringBefore("+0000").trim()
+            view.findViewById<TextView>(R.id.news_date).text = formatDate(item.date)
             view.findViewById<TextView>(R.id.news_description).text = item.description
             view.setOnClickListener {
                 startActivity(Intent(this, WebActivity::class.java).putExtra("URL", item.link).putExtra("FROM_NEWS", true).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))

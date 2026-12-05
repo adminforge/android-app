@@ -67,6 +67,7 @@
     <string name="news_unread_plural">%d new articles</string>
     <string name="status_partial_outage">Partial service outage</string>
     <string name="status_all_ok">All systems operational</string>
+    <string name="status_unknown">Status currently unknown</string>
     <string name="status_incident">Incident</string>
     <string name="no_services_found">No services found</string>
 
@@ -88,7 +89,7 @@
     <string name="badge_recommended">Recommendation</string>
     <string name="badge_shutting_down">Shutting down</string>
     <string name="dns_setup">Set up Private DNS</string>
-    <string name="dns_setup_copy_and_open">Copy &amp; set up</string>
+    <string name="dns_setup_copy_and_open">Set up</string>
     <string name="dns_setup_open_site">Open dnsforge.de</string>
     <string name="dns_setup_unsupported">Private DNS is available from Android 9 on. On this device, set up dnsforge.de per app or in your router – the website explains how.</string>
     <string name="dns_status_active">Active: %1$s ✓</string>
@@ -108,7 +109,7 @@
     <string name="share_target_label">adminForge</string>
     <string name="share_text_title">Share text with …</string>
     <string name="share_files_title">Share files with …</string>
-    <string name="share_text_copied">Text copied – paste it into the service</string>
+    <string name="share_text_copied">Text is filled in – also copied to the clipboard</string>
     <string name="share_files_hint">Tap \"select file\" in the service – your shared file is used automatically</string>
     <string name="share_files_no_access">The shared file could not be read.</string>
     <string name="notif_channel_name">adminForge alerts</string>
@@ -129,4 +130,41 @@
     <string name="distributor_find_title">Find a distributor</string>
     <string name="distributor_other">Others</string>
     <string name="distributor_find_message">UnifiedPush needs a distributor app.\n\nRecommended apps:\n• ntfy (recommended, easy to use)\n• Gotify (self-hosted)\n• Nextcloud (UnifiedPush app)\n\nDownload links:</string>
+
+    <!-- In-app browser downloads -->
+    <string name="download_started">Download started: %s</string>
+    <string name="download_saved">Saved: %s</string>
+    <string name="download_open">Open</string>
+    <string name="download_save_failed">Download could not be saved</string>
+    <string name="download_too_large">File too large (max. %d MB)</string>
+    <string name="download_permission_denied">Storage permission is needed to save downloads</string>
+    <string name="share_link_title">Share link with …</string>
+    <string name="share_section_recent">Recently used</string>
+    <string name="share_section_post">Post</string>
+    <string name="share_section_save">Save &amp; read</string>
+    <string name="share_section_send">Send</string>
+    <string name="share_section_tools">Tools</string>
+    <string name="share_act_shorten">Shorten link</string>
+    <string name="share_act_post">Share as a post</string>
+    <string name="share_act_read_later">Read later</string>
+    <string name="share_act_bookmark">Save as bookmark</string>
+    <string name="share_act_bookmark_paste">Bookmark – link is copied</string>
+    <string name="share_act_encrypted">Share encrypted</string>
+    <string name="share_act_expiring">Share with expiry</string>
+    <string name="share_act_password">Pass on a password safely</string>
+    <string name="share_act_e2e">Share end-to-end encrypted</string>
+    <string name="share_act_translate">Translate text</string>
+    <string name="share_act_translate_multi">Translate with Google/DeepL</string>
+    <string name="share_act_qr">As a QR code</string>
+    <string name="share_act_send_encrypted">Send encrypted</string>
+    <string name="share_act_upload_link">Upload and share a link</string>
+    <string name="share_act_quick_transfer">Quick transfer</string>
+    <string name="share_act_local_device">Send to a device on your Wi-Fi</string>
+    <string name="share_act_encrypt_file">Encrypt file</string>
+    <string name="share_act_cloud">Save to Nextcloud</string>
+    <string name="share_act_image_upload">Upload image</string>
+    <string name="share_act_photo_post">Post photo</string>
+    <string name="share_act_pdf_tools">Edit PDF</string>
+    <string name="share_act_sign">Send for signing</string>
+    <string name="share_text_paste">Text copied – paste it into the service</string>
 </resources>

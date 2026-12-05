@@ -155,7 +155,7 @@ object UpdateChecker {
     }
 
     private fun showUpdateDialog(context: Context, json: org.json.JSONObject) {
-        val versionName = json.optString("versionName", context.getString(R.string.lang_en)) // Just use something as fallback
+        val versionName = json.optString("versionName", "").ifBlank { "?" }
         val downloadUrl = json.optString("downloadUrl", "")
 
         androidx.appcompat.app.AlertDialog.Builder(context)

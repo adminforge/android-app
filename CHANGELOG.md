@@ -1,5 +1,38 @@
 # Changelog
 
+## [2026.12.05.2] - 2026-12-05
+### Added
+- **Share to every fitting service:** the share dialog lists all catalog services that can take what is shared – links (Mastodon, Wallabag, linkding, Linkwarden, URL shortener, Pastebin, Password Pusher, QR code), text (Pastebin, Password Pusher, Password Exchange, SkySend, Translate, Multi Translate, QR code, Mastodon), images (Image Upload, Pixelfed), PDFs (PDF Tools, Documenso) and any file (SkySend, Firefox Send, Secure Upload, NowTransfer, Airdrop, Hat.sh, Nextcloud). Grouped into recently used, post, save & read, send and tools, each with the service icon, a short line saying what happens, and a lock for services that need an account; favorites come first within a group.
+- **Direct Share:** the recently used services appear directly in Android's share menu ("Pastebin" with the adminForge badge) and open without the app's dialog.
+- **Downloads in the in-app browser:** files are saved to the Download folder, with a "Saved" message and an "Open" button. Normal downloads go through Android's download manager with the page's login; files the page creates itself (Firefox Send, SkySend, hat.sh, QR codes, CryptPad, draw.io, Whiteboard, PDF Tools …) are taken over directly, only on adminForge pages and catalog services. Up to 100 MB.
+
+### Changed
+- **Shared text is filled in:** instead of only copying it to the clipboard, the app types it into the service's text field (also URL fields, e.g. the URL shortener); Mastodon, linkding and Wallabag get it through their own share address. The clipboard copy stays as a fallback.
+- **Notification icon:** the round adminForge logo as a silhouette (letters traced from the logo), tinted in the logo's green.
+
+### Fixed
+- Pages with a multi-file picker received no files.
+
+## [2026.12.05] - 2026-12-05
+### Added
+- **Camera, microphone and location in the in-app browser:** adminForge services can now use them (video calls in OpenTalk/Matrix, the QR scanner, GPS tracks in Wanderer/Dawarich). Only pages on adminforge.de and the hosts of catalog services get them, and only after Android's permission prompt; other pages are still refused. Previously the WebView silently denied every such request.
+- **"System language"** is back in the language picker; once a language had been picked there was no way back to following the phone.
+
+### Changed
+- **News dates** are shown in the app language and without the time ("27.11.2026" / "Nov 27, 2026") instead of the feed's English RFC date.
+- **DNS setup and share dialogs:** entries are spaced and show the hostname/description smaller underneath. The DNS dialog has two side-by-side buttons ("Cancel", "Set up"); the separate dnsforge.de button was dropped, the DNS Resolver card opens the site.
+- **Settings:** switches are green when on; in the brand grey "on" and "off" looked almost the same.
+- **Status tab icon:** the selected tab showed a warning sign ("!") instead of the filled info icon.
+- New screenshots (6) for README and the F-Droid store.
+
+### Fixed
+- **Status and News refresh when opened** if the last check failed or is older than a minute. After a start without internet they could show a spinner until the next 10-minute poll.
+- **Bottom bar in the in-app browser:** Home goes to the start page (it went back to News after opening an article, or closed the app when the page was opened via sharing); News/Status/Donate reuse the open tab instead of stacking a second one.
+- **In-app browser:** videos and calls pause when the page is left, the WebView is released when it closes, and a crashed page renderer closes only that page instead of the whole app.
+- **News notifications:** no notification for an article already shown in the app; the unread counter is reset whenever News is opened (not only via the Home tab).
+- **Status page** shows "Status currently unknown" instead of "All systems operational" when there is no heartbeat data.
+- Accessibility: the ⋮ menu's "Settings" label was English in the German UI. The news badge on the Status tab is capped at "99+". The update dialog no longer shows "(English)" when the version name is missing.
+
 ## [2026.12.02.4] - 2026-12-02
 ### Fixed
 - **Icons after an offline start:** if the app was opened without internet, the service icons stayed empty until the list was rendered again (scrolling a search, restarting the app). The start page now watches the network while it is visible and loads the missing icons once a connection with working internet is back (once per new connection; icons already loaded or in flight are not requested again).

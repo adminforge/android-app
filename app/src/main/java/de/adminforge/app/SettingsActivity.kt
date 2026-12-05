@@ -61,6 +61,11 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
 
         switchNotifications = findViewById(R.id.switch_notifications)
         switchFavoritesOnly = findViewById(R.id.switch_favorites_only)
+        // Green when on: in the brand grey "on" and "off" looked almost the same.
+        for (sw in listOf(switchNotifications, switchFavoritesOnly)) {
+            sw.thumbTintList = androidx.core.content.ContextCompat.getColorStateList(this, R.color.switch_thumb)
+            sw.trackTintList = androidx.core.content.ContextCompat.getColorStateList(this, R.color.switch_track)
+        }
         textDistributor = findViewById(R.id.text_distributor)
         btnPickDistributor = findViewById(R.id.btn_pick_distributor)
         btnTestNotification = findViewById(R.id.btn_test_notification)
@@ -127,8 +132,9 @@ class SettingsActivity : BaseActivity(), SharedPreferences.OnSharedPreferenceCha
     }
 
     private fun showLanguagePicker() {
-        val languages = arrayOf(getString(R.string.lang_de), getString(R.string.lang_en))
-        val codes = arrayOf("de", "en")
+        // "" = follow the system language again (LocaleHelper stores nothing then).
+        val languages = arrayOf(getString(R.string.lang_system), getString(R.string.lang_de), getString(R.string.lang_en))
+        val codes = arrayOf("", "de", "en")
         
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle(getString(R.string.section_language))

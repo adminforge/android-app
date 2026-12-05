@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Direct Share: recently used share targets appear in Android's share sheet as
+     "adminForge · <service>"; ShareActivity then skips its own dialog. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="de.adminforge.app.ShareActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="de.adminforge.app.SHARE_TEXT" />
+    </share-target>
+    <share-target android:targetClass="de.adminforge.app.ShareActivity">
+        <!-- Not */*: that also matches text/plain, so file-only services showed up for links. -->
+        <data android:mimeType="image/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/*" />
+        <category android:name="de.adminforge.app.SHARE_FILE" />
+    </share-target>
+</shortcuts>

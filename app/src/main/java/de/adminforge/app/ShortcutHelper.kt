@@ -26,18 +26,69 @@ object ShortcutHelper {
 
     fun canPinToHomeScreen(context: Context) = ShortcutManagerCompat.isRequestPinShortcutSupported(context)
 
+    // Last favorites list; the dynamic shortcuts are favorites + recent share targets together,
+    // so publishing one never drops the other. Only touched on [worker].
+    @Volatile private var lastFavorites: List<Service>? = null
+
     /** Republishes the favorites as dynamic shortcuts (icons may need downloading, so off-thread). */
     fun updateFavorites(context: Context, favorites: List<Service>) {
+        lastFavorites = favorites
+        publish(context.applicationContext)
+    }
+
+    // --- Direct Share: recently used share targets in Android's share sheet ---
+
+    private const val SHARE_PREFIX = "share:"
+    private const val KEY_SHARE_RECENT = "share_recent"
+    private const val MAX_SHARE = 3
+    private const val CATEGORY_SHARE_TEXT = "de.adminforge.app.SHARE_TEXT"
+    private const val CATEGORY_SHARE_FILE = "de.adminforge.app.SHARE_FILE"
+
+    fun shareShortcutId(link: String) = SHARE_PREFIX + link.trimEnd('/')
+
+    /** Share target links, most recently used first. */
+    fun recentShareLinks(context: Context): List<String> =
+        context.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
+            .getString(KEY_SHARE_RECENT, "").orEmpty().split('\n').filter { it.isNotBlank() }
+
+    fun reportShareUsed(context: Context, link: String) {
         val appContext = context.applicationContext
+        val list = (listOf(link) + recentShareLinks(appContext).filter { it != link }).take(5)
+        appContext.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE).edit()
+            .putString(KEY_SHARE_RECENT, list.joinToString("\n")).apply()
+        publish(appContext)
+    }
+
+    private fun publish(appContext: Context) {
         worker.execute {
             try {
-                val max = minOf(MAX_DYNAMIC, ShortcutManagerCompat.getMaxShortcutCountPerActivity(appContext))
-                val shortcuts = favorites.take(max).mapIndexed { i, s -> build(appContext, s, rank = i) }
-                ShortcutManagerCompat.setDynamicShortcuts(appContext, shortcuts)
+                val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(appContext)
+                val catalog = ServiceCatalog.load(appContext).flatMap { it.services }.associateBy { it.link.trimEnd('/') }
+                // Shared without the app having been opened: take the pinned services from prefs.
+                val pinned = appContext.getSharedPreferences("adminforge_prefs", Context.MODE_PRIVATE)
+                    .getStringSet("pinned_services", emptySet()).orEmpty().map { it.trimEnd('/') }.toSet()
+                val favorites = (lastFavorites ?: catalog.values.filter { it.link.trimEnd('/') in pinned })
+                    .take(minOf(MAX_DYNAMIC, max)).mapIndexed { i, s -> build(appContext, s, rank = i) }
+                // Ranks after the favorites, so the launcher's long-press menu still shows those first.
+                val shares = recentShareLinks(appContext).mapNotNull { catalog[it] }
+                    .take(maxOf(0, minOf(MAX_SHARE, max - favorites.size)))
+                    .mapIndexed { i, s -> buildShare(appContext, s, rank = 10 + i) }
+                ShortcutManagerCompat.setDynamicShortcuts(appContext, favorites + shares)
             } catch (e: Throwable) {
                 e.printStackTrace()
             }
         }
+    }
+
+    private fun buildShare(context: Context, service: Service, rank: Int): ShortcutInfoCompat {
+        val link = service.link.trimEnd('/')
+        val categories = mutableSetOf<String>()
+        if (ShareActivity.acceptsText(link)) categories.add(CATEGORY_SHARE_TEXT)
+        if (ShareActivity.acceptsFiles(link)) categories.add(CATEGORY_SHARE_FILE)
+        // Not long-lived: that is meant for conversations and forbids bitmap icons (the service logos).
+        return builder(context, service, shareShortcutId(link), rank)
+            .setCategories(categories)
+            .build()
     }
 
     fun pinToHomeScreen(context: Context, service: Service) {
@@ -51,20 +102,22 @@ object ShortcutHelper {
         }
     }
 
-    private fun build(context: Context, service: Service, rank: Int): ShortcutInfoCompat {
+    private fun build(context: Context, service: Service, rank: Int): ShortcutInfoCompat =
+        builder(context, service, "svc:" + service.link.trimEnd('/'), rank).build()
+
+    private fun builder(context: Context, service: Service, id: String, rank: Int): ShortcutInfoCompat.Builder {
         val intent = Intent(context, MainActivity::class.java)
             .setAction(Intent.ACTION_VIEW)
             .putExtra(EXTRA_OPEN_URL, service.link)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val icon = IconCache.get(context, service.iconUrl)?.let { IconCompat.createWithAdaptiveBitmap(adaptive(it)) }
             ?: IconCompat.createWithResource(context, R.mipmap.ic_launcher)
-        return ShortcutInfoCompat.Builder(context, "svc:" + service.link.trimEnd('/'))
+        return ShortcutInfoCompat.Builder(context, id)
             .setShortLabel(shortLabel(service.name))
             .setLongLabel(service.name)
             .setIcon(icon)
             .setIntent(intent)
             .setRank(rank)
-            .build()
     }
 
     // Launchers truncate long labels anyway; never cut inside a surrogate pair (emoji).

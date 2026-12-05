@@ -5,4 +5,6 @@
     <color name="background">#F5F5F5</color>
     <color name="surface">#FFFFFF</color>
     <color name="ic_launcher_background">#b6bdb2</color>
+    <!-- Green of the "F" in the logo; Android tints the notification icon with it. -->
+    <color name="notification_accent">#678C52</color>
 </resources>

@@ -50,6 +50,7 @@ object NotificationHelper {
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
         builder.setSmallIcon(R.drawable.ic_notification_af)
+        builder.setColor(androidx.core.content.ContextCompat.getColor(context, R.color.notification_accent))
         builder.setLargeIcon(largeIcon)
         builder.setContentTitle(title)
         builder.setContentText(message)
@@ -72,6 +73,7 @@ object NotificationHelper {
         val text = LocaleHelper.onAttach(context)
         return NotificationCompat.Builder(context, SYNC_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_af)
+            .setColor(androidx.core.content.ContextCompat.getColor(context, R.color.notification_accent))
             .setContentTitle(text.getString(R.string.app_name))
             .setContentText(text.getString(R.string.notif_sync_text))
             .setPriority(NotificationCompat.PRIORITY_MIN)

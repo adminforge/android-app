@@ -223,6 +223,14 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
                     healthText.text = getString(R.string.status_partial_outage)
                     healthText.setTextColor(Color.WHITE)
                 }
+                // No heartbeat data at all (or every monitor paused/unknown): don't claim "all OK".
+                unknownCount == monitorStatusMap.size -> {
+                    healthCard.setCardBackgroundColor(Color.parseColor("#262626"))
+                    healthIcon.setImageResource(R.drawable.ic_warning)
+                    healthIcon.setColorFilter(Color.parseColor("#9e9e9e"))
+                    healthText.text = getString(R.string.status_unknown)
+                    healthText.setTextColor(Color.WHITE)
+                }
                 else -> {
                     healthCard.setCardBackgroundColor(Color.parseColor("#262626"))
                     healthIcon.setImageResource(R.drawable.ic_check_circle)
@@ -340,7 +348,7 @@ class StatusActivity : BaseActivity(), StatusPoller.Listener {
         findViewById<ImageView>(R.id.img_donate).setImageResource(R.drawable.ic_donate_outline)
         
         val unread = prefs.getInt("unread_news_count", 0)
-        findViewById<TextView>(R.id.news_badge).apply { visibility = if (unread > 0) View.VISIBLE else View.GONE; text = unread.toString() }
+        findViewById<TextView>(R.id.news_badge).apply { visibility = if (unread > 0) View.VISIBLE else View.GONE; text = if (unread > 99) "99+" else unread.toString() }
 
         updateStatusBadge()
     }

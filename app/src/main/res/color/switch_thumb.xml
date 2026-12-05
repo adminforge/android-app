@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings switches: the brand grey alone made "on" and "off" look almost the same. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#4caf50" />
+    <item android:color="#9e9e9e" />
+</selector>

@@ -15,6 +15,10 @@ import androidx.appcompat.app.AppCompatActivity
 const val HOME_NAV_FLAGS = Intent.FLAG_ACTIVITY_NO_ANIMATION or
         Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
 
+/** For tabs that may already be open below the current screen: reuse that instance. */
+const val TAB_NAV_FLAGS = Intent.FLAG_ACTIVITY_NO_ANIMATION or
+        Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
 open class BaseActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(LocaleHelper.onAttach(newBase))

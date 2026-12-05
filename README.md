@@ -6,36 +6,43 @@ Die offizielle Android-App für [adminForge](https://adminforge.de) – Deine An
   <img src="screenshots/adminforge-logo.png" alt="adminForge Logo" />
 </p>
 
-
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/screenshot_1.png" width="22%" />
-  <img src="screenshots/screenshot_2.png" width="22%" />
-  <img src="screenshots/screenshot_3.png" width="22%" />
-  <img src="screenshots/screenshot_4.png" width="22%" />
+  <img src="screenshots/screenshot_1.png" width="30%" />
+  <img src="screenshots/screenshot_2.png" width="30%" />
+  <img src="screenshots/screenshot_3.png" width="30%" />
+  <img src="screenshots/screenshot_4.png" width="30%" />
+  <img src="screenshots/screenshot_5.png" width="30%" />
+  <img src="screenshots/screenshot_6.png" width="30%" />
 </p>
 
 ## Features
 
-- **Service-Verzeichnis**: Schneller Zugriff auf alle adminForge-Dienste (DNS, Metasuche, Cloud, Messenger u.v.m.).
-- **News-Feed**: Aktuelle Neuigkeiten direkt vom adminForge-Blog.
-- **System-Status**: Echtzeit-Monitoring aller adminForge-Infrastrukturen.
-- **Native Experience**: Modernes Design mit OLED-Schwarz-Modus und intuitiver Navigation.
-- **Benachrichtigungen**: Support für UnifiedPush (z.B. via ntfy) und zuverlässiges Background-Polling.
-- **Updates**: Integrierte Update-Funktion für die neuesten Features.
+Alle freien Open-Source-Dienste von adminForge an einem Ort – ohne Werbung, ohne Tracking, Server in Deutschland.
+
+- **Alle Dienste auf einen Blick**: Von Metasuche über Cloud bis Messenger, mit Suche und kurzer Beschreibung.
+- **Favoriten & Verknüpfungen**: Lieblingsdienste anpinnen oder als Verknüpfung auf den Startbildschirm legen.
+- **Direkt in der App**: Dienste öffnen, ohne die App zu verlassen.
+- **Mit adminForge teilen**: Links, Texte, Bilder und Dateien aus anderen Apps direkt an den passenden Dienst schicken – die zuletzt genutzten Dienste erscheinen direkt im Teilen-Menü.
+- **Downloads**: Downloads aus den Diensten landen direkt im Download-Ordner.
+- **Privates DNS**: dnsforge.de in wenigen Schritten als privates DNS einrichten.
+- **Live-Status**: Status aller Dienste, mit Benachrichtigung bei Störungen – auf Wunsch nur für deine Favoriten.
+- **News**: Neuigkeiten aus dem adminForge-Blog, mit Hinweis auf neue Artikel.
+- **Design & Sprache**: Dunkles Design in echtem Schwarz für OLED-Displays, auf Deutsch und Englisch.
+- **Push-Benachrichtigungen**: Optional per UnifiedPush (z. B. mit ntfy), sonst per Abgleich im Hintergrund.
+- **Updates**: Eingebaute Update-Funktion.
 
 ## Installation
 
-Lade die aktuellste Version direkt von unserem Git-Repository herunter:  
+<a href="https://f-droid.org/packages/de.adminforge.app.fdroid/"><img src="badges/get-it-on-fdroid.png" alt="Jetzt bei F-Droid" height="80" /></a>
+
+**Über F-Droid**: Die App gibt es im offiziellen [F-Droid-Katalog](https://f-droid.org/packages/de.adminforge.app.fdroid/). Updates kommen dann über den F-Droid-Client ([Quellcode dieser Variante](https://git.adminforge.de/adminforge/adminforge-fdroid)).
+
+**Direkt als APK**: Alternativ lädst du die aktuellste Version direkt von unserem Git-Repository herunter. Diese Variante bringt eine eigene Update-Funktion mit:  
 👉 **[git.adminforge.de/adminforge/android-app/releases/latest](https://git.adminforge.de/adminforge/android-app/releases/latest)**
 
-## Technologien
-
-- **Sprache**: Kotlin
-- **Architektur**: Modernes Android mit WorkManager, Coroutines und Material Design.
-- **Push**: UnifiedPush Integration.
-- **Privacy**: Kein Tracking, keine Werbung, keine Google Play Services Abhängigkeit.
+Beide Varianten haben unterschiedliche App-IDs und können parallel installiert werden.
 
 ## App Signature (Zertifikat)
 

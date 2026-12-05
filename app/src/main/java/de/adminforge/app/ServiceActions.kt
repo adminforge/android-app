@@ -134,16 +134,19 @@ object ServiceActions {
             else -> activity.getString(R.string.dns_status_off)
         }
 
-        val items = DNS_VARIANTS.map { activity.getString(it.label) + "\n" + it.host }.toTypedArray()
-        androidx.appcompat.app.AlertDialog.Builder(activity)
-            .setTitle(activity.getString(R.string.dns_setup) + "\n" + status)
-            .setSingleChoiceItems(items, selected) { _, which -> selected = which }
+        val builder = androidx.appcompat.app.AlertDialog.Builder(activity)
+        val ctx = builder.context
+        val items = DNS_VARIANTS.map { DialogLists.twoLine(ctx, activity.getString(it.label), it.host) }
+        builder
+            .setTitle(DialogLists.twoLine(ctx, activity.getString(R.string.dns_setup), status))
+            .setSingleChoiceItems(DialogLists.adapter(ctx, items, singleChoice = true), selected) { _, which -> selected = which }
             .setPositiveButton(R.string.dns_setup_copy_and_open) { _, _ ->
                 val host = DNS_VARIANTS[selected].host
                 copy(activity, "Private DNS", host, R.string.dns_copied_hint)
                 openNetworkSettings(activity)
             }
-            .setNeutralButton("dnsforge.de") { _, _ -> openInApp(activity, DNS_LINK) }
+            // No third "dnsforge.de" button: with three the buttons stack vertically, and the
+            // DNS Resolver card itself opens dnsforge.de.
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
